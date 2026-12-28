@@ -341,28 +341,24 @@ section.trust{padding:0;background:#fff;border-bottom:1px solid var(--line)}
 .svc-head .eyebrow{margin-bottom:4px}
 .svc-head h2{font:700 clamp(28px,3.5vw,38px)/1.15 "Archivo","Inter",sans-serif;letter-spacing:-.6px;color:var(--navy)}
 .svc-head p{max-width:440px;color:var(--muted);font-size:16px}
-/* Cada tarjeta ocupa 2 filas y parte una más abajo que la anterior: zigzag parejo */
-.svc-map{position:relative;display:grid;grid-template-columns:minmax(0,420px) minmax(180px,1fr) minmax(0,420px);grid-template-rows:repeat(5,148px)}
+/* Cada tarjeta tiene reservado el alto que usa al expandirse (--slot): crece dentro
+   de su lugar, desde el centro, y nunca mueve a las vecinas */
+.svc-map{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(28px,4.6vw,56px);padding:88px 0 86px}
 .svc-route{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.svc-route path{fill:none;stroke-linecap:round}
-.route-bed{stroke:#DCE8F4;stroke-width:18}
-.route-line{stroke:var(--orange);stroke-width:4}
-.svc{position:relative;z-index:1;--node-y:60px;cursor:pointer}
-.svc:nth-of-type(odd){grid-column:1}
-.svc:nth-of-type(even){grid-column:3}
-.svc:nth-of-type(1){grid-row:1/span 2}
-.svc:nth-of-type(2){grid-row:2/span 2}
-.svc:nth-of-type(3){grid-row:3/span 2}
-.svc:nth-of-type(4){grid-row:4/span 2}
-.svc-card{display:flex;flex-direction:column;height:232px;overflow:hidden;background:#fff;border:2px solid #fff;border-radius:18px;box-shadow:0 6px 20px rgba(10,45,82,.10);transform-origin:right var(--node-y);transition:height .45s var(--ease),transform .45s var(--ease),border-color .24s,box-shadow .45s}
-.svc:nth-of-type(even) .svc-card{transform-origin:left var(--node-y)}
-.svc.is-active .svc-card{height:280px;transform:scale(1.02);border-color:var(--orange);box-shadow:0 18px 40px rgba(10,45,82,.18)}
-/* La foto cede espacio al detalle, así nada se desplaza ni se sobrepone */
-.svc-photo{position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:var(--blue-soft)}
+.svc-route path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5}
+.route-line{stroke:var(--orange)}
+.route-side{stroke:var(--navy)}
+.route-tip{stroke:var(--orange)}
+.svc{position:relative;z-index:2;--slot:396px;--rest:312px;--inset:calc((var(--slot) - var(--rest))/2);height:var(--slot);cursor:pointer}
+.svc-card{position:absolute;inset:var(--inset) 0;display:flex;flex-direction:column;overflow:hidden;background:#fff;border:2px solid #fff;border-radius:18px;box-shadow:0 6px 20px rgba(10,45,82,.10);transition:top .5s var(--ease),bottom .5s var(--ease),transform .5s var(--ease),border-color .24s,box-shadow .5s}
+.svc.is-active .svc-card{top:0;bottom:0;transform:scale(1.02);border-color:var(--orange);box-shadow:0 18px 40px rgba(10,45,82,.18)}
+.svc-photo{position:relative;flex:0 0 auto;height:var(--photo,166px);transition:height .5s var(--ease),flex-grow .5s var(--ease);overflow:hidden;background:var(--blue-soft)}
 .svc-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.svc-body{flex:none;padding:13px 24px 15px}
+/* Al expandirse, la foto ocupa el espacio que el texto deja libre */
+.svc.is-active .svc-photo{flex-grow:1;height:var(--photo-on,130px)}
+.svc-body{flex:none;padding:15px 20px 18px}
 .svc-body p{margin-top:3px;font-size:14.5px;line-height:20px;color:var(--muted)}
-.svc-name{padding:0;border:0;background:none;color:var(--navy);font:700 19px/24px "Archivo","Inter",sans-serif;text-align:left;cursor:pointer}
+.svc-name{display:block;padding:0;border:0;background:none;color:var(--navy);font:700 18px/23px "Archivo","Inter",sans-serif;text-align:left;cursor:pointer}
 .svc-name:focus-visible,.svc-cta:focus-visible,.consult-ask button:focus-visible,.consult-tag button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 .svc-more{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .45s var(--ease),opacity .3s,visibility 0s .45s}
 .svc-more>div{min-height:0;overflow:hidden}
@@ -372,9 +368,16 @@ section.trust{padding:0;background:#fff;border-bottom:1px solid var(--line)}
 .svc-more li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--orange)}
 .svc-cta{display:inline-block;margin-top:10px;padding:0 18px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;font-size:14.5px;line-height:38px;transition:background-color .24s}
 .svc-cta:hover{background:#004C8F}
-.svc-node{position:absolute;z-index:2;top:var(--node-y);right:0;width:22px;height:22px;margin:-11px -11px 0 0;border:4px solid var(--orange);border-radius:50%;background:#fff;box-shadow:0 0 0 4px #fff;pointer-events:none}
-.svc:nth-of-type(even) .svc-node{right:auto;left:0;margin:-11px 0 0 -11px}
-.svc-box{position:absolute;z-index:3;left:0;top:0;width:46px;height:48px;pointer-events:none;offset-rotate:0deg;opacity:0;transition:offset-distance var(--trip,.9s) var(--ease)}
+/* Punto donde la ruta llega a cada tarjeta; script.js indica el borde y la posición */
+.svc-node{position:absolute;z-index:1;width:16px;height:16px;margin:-8px;border:3px solid var(--orange);border-radius:50%;background:#fff;box-shadow:0 0 0 3px #fff;pointer-events:none;transition:left .5s var(--ease),top .5s var(--ease),bottom .5s var(--ease)}
+.svc[data-edge=left] .svc-node{left:0;top:var(--ny)}
+.svc[data-edge=top] .svc-node{left:var(--nx);top:var(--inset)}
+.svc[data-edge=bottom] .svc-node{left:var(--nx);bottom:var(--inset)}
+.svc.is-active[data-edge=top] .svc-node{left:var(--nx-on);top:-3px}
+.svc.is-active[data-edge=bottom] .svc-node{left:var(--nx-on);bottom:-3px}
+/* El bulto va sobre la línea y detrás de las tarjetas */
+.svc-box{position:absolute;z-index:1;left:0;top:0;width:44px;height:44px;pointer-events:none;offset-rotate:0deg;opacity:0;filter:drop-shadow(0 5px 6px rgba(10,45,82,.22));transition:offset-distance var(--trip,1s) cubic-bezier(.45,.05,.2,1)}
+.svc-box svg{display:block}
 .svc-box.is-ready{opacity:1}
 @supports not (offset-path:path("M0 0L1 1")){.svc-box{display:none}}
 
@@ -389,19 +392,20 @@ section.trust{padding:0;background:#fff;border-bottom:1px solid var(--line)}
 .consult-ask button:hover{background:var(--blue);color:#fff}
 #contactForm{scroll-margin-top:88px}
 
-@media (max-width:860px){
-  .services{padding:52px 0 56px}
-  .svc-head{display:block}
-  .svc-head p{margin-top:8px}
-  .svc-map{display:block}
-  .svc{margin:0 34px 46px 0}
-  .svc:nth-of-type(even){margin:0 0 46px 34px}
-  .svc:last-of-type{margin-bottom:0}
-  .svc-card,.svc.is-active .svc-card{height:300px}
-  .svc.is-active .svc-card{transform:none}
+@media (max-width:1099px){
+  .svc-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:104px 48px}
+  .svc{--slot:404px;--rest:312px;--photo:186px;--photo-on:150px}
   .svc-cta{line-height:44px}
-  .route-bed{stroke-width:14}
 }
-@media (max-width:374px){.svc-card,.svc.is-active .svc-card{height:352px}.svc-body{padding-inline:20px}}
+@media (max-width:860px){
+  .services{padding:52px 0 40px}
+  .svc-head{display:block;margin-bottom:12px}
+  .svc-head p{margin-top:8px}
+}
+@media (max-width:620px){
+  .svc-map{grid-template-columns:minmax(0,1fr);gap:72px;padding:76px 0 60px}
+  .svc{--slot:358px;--rest:300px;--photo:190px;--photo-on:144px}
+}
+@media (max-width:374px){.svc{--slot:384px;--rest:316px}}
 @media (prefers-reduced-motion:reduce){.services *,.services *::before{transition:none!important}}
 /* ---------- fin Servicios ---------- */

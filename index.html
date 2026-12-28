@@ -7,8 +7,8 @@
 <meta name="description" content="Air Express Cargo: transporte de carga aérea express y terrestre desde 2015. Casa matriz en Punta Arenas y bodega en Santiago. Rastrea tu envío o solicita una cotización.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo:wght@700&family=Instrument+Sans:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=9">
-<link rel="stylesheet" href="servicios-b.css?v=1"><!-- PRUEBA -->
+<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="servicios-b.css?v=2"><!-- PRUEBA -->
 </head>
 <body>
 
@@ -113,7 +113,7 @@
 </section>
 
 <!-- PRUEBA: etiqueta temporal -->
-<div class="prueba-tag"><div class="container" style="position:relative"><span>Propuesta A — Ruta dinámica</span></div></div>
+<div class="prueba-tag"><div class="container" style="position:relative"><span>Propuesta A — Ruta horizontal</span></div></div>
 <section id="servicios" class="services">
   <div class="container">
     <div class="svc-head">
@@ -121,7 +121,7 @@
       <p>Cuatro formas de mover tu carga dentro y fuera de Chile. Elige una para ver el detalle y consultar.</p>
     </div>
     <div class="svc-map" id="svcMap">
-      <svg class="svc-route" aria-hidden="true"><path class="route-bed"/><path class="route-line"/></svg>
+      <svg class="svc-route" aria-hidden="true"><path class="route-side"/><path class="route-line"/><path class="route-tip"/></svg>
       <article class="svc is-active" data-service="Aéreo Prime">
         <div class="svc-card">
           <div class="svc-photo"><img src="img/servicios/aereo-prime.webp" alt="Pallets de carga junto a la puerta de bodega de un avión" width="960" height="480" loading="lazy"></div>
@@ -179,8 +179,7 @@
         <span class="svc-node" aria-hidden="true"></span>
       </article>
       <span class="svc-box" aria-hidden="true">
-        <svg viewBox="0 0 48 50" width="46" height="48">
-          <ellipse cx="24" cy="45" rx="17" ry="3.5" fill="#0A2D52" opacity=".18"/>
+        <svg viewBox="2 2 44 44" width="44" height="44">
           <path fill="#EBCB9C" d="M24 4 43 13 24 22 5 13z"/>
           <path fill="#D3A56A" d="M5 13 24 22V44L5 34.5z"/>
           <path fill="#B98748" d="M43 13 24 22V44l19-9.5z"/>
@@ -195,14 +194,14 @@
 </section>
 
 <!-- PRUEBA: inicio Propuesta B (servicios-b.css + servicios-b.js) -->
-<div class="prueba-tag"><div class="container" style="position:relative"><span>Propuesta B — Diseño híbrido</span></div></div>
-<section class="hyb" id="servicios-propuesta-b">
+<div class="prueba-tag"><div class="container" style="position:relative"><span>Propuesta B — Centro de rutas</span></div></div>
+<section class="hub" id="servicios-propuesta-b">
   <div class="container">
-    <div class="hyb-head">
+    <div class="hub-head">
       <div><span class="eyebrow">Servicios</span><h2>Nuestros servicios — Propuesta B</h2></div>
       <p>Cuatro formas de mover tu carga dentro y fuera de Chile. Elige una para ver el detalle y consultar.</p>
     </div>
-    <div class="hyb-grid"></div>
+    <div class="hub-panel"></div>
   </div>
 </section>
 <!-- PRUEBA: fin Propuesta B -->
@@ -348,7 +347,7 @@
   </div>
 </footer>
 
-<script src="servicios-b.js?v=1"></script><!-- PRUEBA: antes de script.js -->
-<script src="script.js?v=9"></script>
+<script src="servicios-b.js?v=2"></script><!-- PRUEBA: antes de script.js -->
+<script src="script.js?v=10"></script>
 </body>
 </html>

@@ -12,13 +12,13 @@ Para cambiar el correo de destino, edita `CONTACT_EMAIL` al inicio de `script.js
 
 ## Sección Servicios
 
-- Las tarjetas están en `index.html` (`#servicios`). La ruta curva se calcula en `script.js` desde la posición real de cada punto de conexión, así que sigue unida al cambiar el ancho o el contenido.
+- Las tarjetas están en `index.html` (`#servicios`). La ruta horizontal se calcula en `script.js` desde la posición real de cada tarjeta, así que sigue unida al cambiar el ancho o el contenido.
 - "Consultar servicio" lleva a Contacto y sugiere un mensaje; nunca reemplaza lo que el cliente ya escribió sin preguntarle, ni envía nada solo.
 - Fotos provisorias en `img/servicios/` (960×480, WebP). Para usar fotos propias, reemplazar el archivo con el mismo nombre. Origen: Pexels 9749472 (retocada), 1098745, 8994766 y 18459049.
 
 ## Prueba comparativa de Servicios (temporal)
 
-En Inicio conviven la Propuesta A (`#servicios`) y la B (`#servicios-propuesta-b`). La B vive en `servicios-b.css`, `servicios-b.js` y `img/servicios/*-grande.webp`, y toma sus textos de las tarjetas de la A.
+En Inicio conviven la Propuesta A (`#servicios`) y la B, "Centro de rutas" (`#servicios-propuesta-b`). La B vive en `servicios-b.css`, `servicios-b.js` y `img/servicios/*-grande.webp`, y toma sus textos de las tarjetas de la A.
 
 - **Si queda la A:** borrar en `index.html` todo lo marcado `PRUEBA` y los archivos de la B.
 - **Si queda la B:** pasar los datos de las tarjetas de la A a `servicios-b.js`, mover `id="servicios"` a la B y recién entonces borrar la A y las etiquetas.

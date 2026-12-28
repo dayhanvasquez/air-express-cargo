@@ -216,60 +216,126 @@ if (calcForm) {
   });
 }
 
-// ---------- Servicios: ruta curva + bulto ----------
+// ---------- Servicios: ruta horizontal + bulto ----------
 const svcMap = $('#svcMap');
 if (svcMap) {
   const svcs = $$('.svc', svcMap);
   const box = $('.svc-box', svcMap);
   const line = $('.route-line', svcMap);
-  const bed = $('.route-bed', svcMap);
+  const side = $('.route-side', svcMap);
+  const tip = $('.route-tip', svcMap);
   let at = 0;
-  let stopsPct = [0, 0, 0, 0];
+  let stops = [0, 0, 0, 0];
 
-  // Traza la curva a partir de la posición real del punto de conexión de cada tarjeta
+  // Traza la ruta con la posición real de las tarjetas. Pasa por detrás de ellas y deja
+  // guardado en qué punto de la línea se detiene el bulto, siempre fuera de la tarjeta.
   function drawRoute() {
     const o = svcMap.getBoundingClientRect();
-    const pts = svcs.map((s, i) => {
-      const n = $('.svc-node', s).getBoundingClientRect(), r = s.getBoundingClientRect();
-      return { x: n.left + n.width / 2 - o.left, y: n.top + n.height / 2 - o.top, top: r.top - o.top, bottom: r.bottom - o.top, out: i % 2 ? -1 : 1 };
+    const pageW = document.documentElement.clientWidth;
+    const L = -o.left - 4, R = pageW - o.left;
+    const c = svcs.map(s => {
+      const r = s.getBoundingClientRect();
+      const x = r.left - o.left, t = r.top - o.top;
+      const gap = (r.height - parseFloat(getComputedStyle(s).getPropertyValue('--rest'))) / 2;
+      return { l: x, r: x + r.width, t: t + gap, b: t + r.height - gap, top: t, bottom: t + r.height, at: f => x + r.width * f };
     });
-    const stacked = window.matchMedia('(max-width:860px)').matches;
-    const parts = [`M${pts[0].x} ${pts[0].y}`];
-    for (let i = 1; i < pts.length; i++) {
-      const a = pts[i - 1], b = pts[i];
-      if (stacked) { // baja por el margen, cruza entre las dos tarjetas y entra a la siguiente
-        const ax = a.x + a.out * 17, bx = b.x + b.out * 17;
-        parts.push(`C${a.x} ${a.y + 26} ${ax} ${a.y + 22} ${ax} ${a.y + 52}L${ax} ${a.bottom - 14}C${ax} ${b.top + 24} ${bx} ${a.bottom - 24} ${bx} ${b.top + 14}L${bx} ${b.y - 40}C${bx} ${b.y - 18} ${b.x} ${b.y - 20} ${b.x} ${b.y}`);
+    const [a, b, d, e] = c;
+    const cols = a.top === d.top ? 4 : a.top === b.top ? 2 : 1; // según cómo las distribuyó el CSS
+    const IN = 0.3, OUT = 0.68, CLEAR = 29; // CLEAR: del borde de la tarjeta expandida al centro del bulto
+    const parts = [], marks = [];
+    const go = s => parts.push(s);
+    // El bulto para al llegar a una tarjeta (dir -1) o al salir de ella (dir 1), por arriba o por abajo
+    const stop = (card, dir, side = 'top') => marks.push({ n: parts.length, card, dir, side });
+    const arc = (x1, x2, y, k) => go(`C${x1} ${y + k} ${x2} ${y + k} ${x2} ${y}`);
+    const pass = (x1, y1, x2, y2) => { const m = (y1 + y2) / 2; go(`C${x1} ${m} ${x2} ${m} ${x2} ${y2}`); };
+    const edges = [], y0 = card => card.t - card.top + 80;
+
+    if (cols === 1) {
+      go(`M${L} ${a.top - 36}L${a.at(OUT) - 90} ${a.top - 36}`);
+      go(`C${a.at(OUT) - 20} ${a.top - 36} ${a.at(OUT)} ${a.top - 36} ${a.at(OUT)} ${a.t}`); stop(a, -1);
+      c.forEach((k, i) => {
+        const x = k.at(i % 2 ? IN : OUT), next = c[i + 1];
+        edges.push(['top', i % 2 ? IN : OUT]);
+        go(`L${x} ${k.b}`);
+        if (next) { pass(x, k.b, next.at(i % 2 ? OUT : IN), next.t); stop(next, -1); }
+        else go(`C${x} ${k.b + 40} ${x + 60} ${k.b + 40} ${R + 4} ${k.b + 40}`);
+      });
+    } else {
+      const y1 = a.t + 80;
+      const LIFT = ((a.t - a.top + 62) * 4) / 3; // el arco sobresale 62 px de la tarjeta expandida
+      go(`M${L} ${y1}L${a.l + 20} ${y1}`);
+      go(`C${a.at(OUT)} ${y1} ${a.at(OUT)} ${y1} ${a.at(OUT)} ${a.t}`); stop(a, 1);
+      arc(a.at(OUT), b.at(IN), a.t, -LIFT); stop(b, -1);
+      edges.push(['left'], ['top', IN]);
+      if (cols === 4) {
+        pass(b.at(IN), b.t, b.at(OUT), b.b);
+        arc(b.at(OUT), d.at(IN), b.b, LIFT); stop(d, -1, 'bottom');
+        pass(d.at(IN), d.b, d.at(OUT), d.t);
+        arc(d.at(OUT), e.at(IN), d.t, -LIFT); stop(e, -1);
+        go(`C${e.at(IN)} ${y1} ${e.at(IN)} ${y1} ${e.r - 20} ${y1}`);
+        edges.push(['bottom', IN], ['top', IN]);
       } else {
-        const k = (b.y - a.y) * 0.95;
-        parts.push(`C${a.x} ${a.y + k} ${b.x} ${b.y - k} ${b.x} ${b.y}`);
+        go(`L${b.at(IN)} ${b.b}`);
+        pass(b.at(IN), b.b, d.at(OUT), d.t); stop(d, -1);
+        go(`L${d.at(OUT)} ${d.b}`);
+        arc(d.at(OUT), e.at(IN), d.b, LIFT); stop(e, -1, 'bottom');
+        go(`C${e.at(IN)} ${d.t + 80} ${e.at(IN)} ${d.t + 80} ${e.r - 20} ${d.t + 80}`);
+        edges.push(['top', OUT], ['bottom', IN]);
       }
+      // Sale hacia la derecha: con flecha si hay margen, o hasta el borde de la pantalla
+      const y = cols === 4 ? y1 : d.t + 80, room = R - e.r, end = room > 70 ? e.r + Math.min(room - 24, 96) : R + 4;
+      go(`L${end} ${y}`);
+      tip.setAttribute('d', room > 70 ? `M${end - 9} ${y - 8}L${end} ${y}L${end - 9} ${y + 8}` : '');
     }
-    const lens = parts.map((_, i) => {
-      line.setAttribute('d', parts.slice(0, i + 1).join(''));
-      return i ? line.getTotalLength() : 0;
+    if (cols === 1) tip.setAttribute('d', '');
+
+    stops = marks.map((m, i) => {
+      line.setAttribute('d', parts.slice(0, m.n + (m.dir > 0 ? 1 : 0)).join(''));
+      const end = line.getTotalLength();
+      line.setAttribute('d', parts.slice(0, m.n).join(''));
+      const from = line.getTotalLength(), up = m.side === 'top' ? -1 : 1, edge = m.card[m.side];
+      // Avanza por la curva hasta quedar a "far" px del borde de la tarjeta expandida
+      const seek = far => {
+        line.setAttribute('d', parts.slice(0, m.n + (m.dir > 0 ? 1 : 0)).join(''));
+        let n = from;
+        while (n > 0 && n <= end && (line.getPointAtLength(n).y - edge) * up < far) n += m.dir;
+        return n;
+      };
+      const s = svcs[i], [side, x = 0] = edges[i];
+      s.dataset.edge = side;
+      s.style.setProperty('--ny', y0(m.card) + 'px');
+      s.style.setProperty('--nx', x * 100 + '%');
+      if (m.dir < 0) s.style.setProperty('--nx-on', line.getPointAtLength(seek(0)).x - m.card.l + 'px');
+      return seek(CLEAR);
     });
-    const d = parts.join('');
-    bed.setAttribute('d', d);
-    stopsPct = lens.map(l => (l / lens[lens.length - 1]) * 100);
+    const path = parts.join('');
+    line.setAttribute('d', path);
+    // Segundo trazo: copia paralela a 5 px, para que la línea doble sea pareja en las curvas
+    const total = line.getTotalLength(), pts = [];
+    for (let n = 0; n <= total; n += 6) {
+      const p = line.getPointAtLength(n), q = line.getPointAtLength(Math.min(n + 1, total)), z = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+      pts.push(`${(p.x + ((q.y - p.y) / z) * 5).toFixed(1)} ${(p.y - ((q.x - p.x) / z) * 5).toFixed(1)}`);
+    }
+    side.setAttribute('d', 'M' + pts.join('L'));
+
     box.style.setProperty('--trip', '0s'); // al redimensionar se reubica sin animar
-    box.style.offsetPath = `path("${d}")`;
-    box.style.offsetDistance = stopsPct[at] + '%';
+    box.style.offsetPath = `path("${path}")`;
+    box.style.offsetDistance = stops[at] + 'px';
     box.classList.add('is-ready');
   }
   function selectService(i) {
     if (i === at) return;
-    box.style.setProperty('--trip', [0, 0.9, 1.3, 1.7][Math.abs(i - at)] + 's');
+    box.style.setProperty('--trip', [0, 1, 1.5, 1.9][Math.abs(i - at)] + 's');
     at = i;
     svcs.forEach((s, n) => {
       s.classList.toggle('is-active', n === i);
       $('.svc-name', s).setAttribute('aria-expanded', n === i);
     });
-    box.style.offsetDistance = stopsPct[i] + '%';
+    box.style.offsetDistance = stops[i] + 'px';
   }
   svcs.forEach((s, i) => {
     let t;
-    s.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') t = setTimeout(() => selectService(i), 90); });
+    s.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') t = setTimeout(() => selectService(i), 140); });
     s.addEventListener('pointerleave', () => clearTimeout(t));
     s.addEventListener('click', () => selectService(i));
     $('.svc-name', s).addEventListener('focus', e => { if (e.target.matches(':focus-visible')) selectService(i); });
