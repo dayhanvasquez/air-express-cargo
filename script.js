@@ -6,10 +6,106 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 // Año del footer
 $$('#year').forEach(el => (el.textContent = new Date().getFullYear()));
 
-// Menú móvil
+// ---------- Header "Ruta + Sticky" ----------
+const header = $('#header');
+const nav = $('#nav');
 const menuBtn = $('#menuBtn');
-if (menuBtn) menuBtn.addEventListener('click', () => $('#nav').classList.toggle('open'));
-$$('#nav a').forEach(a => a.addEventListener('click', () => $('#nav').classList.remove('open')));
+const clientPop = $('#clientPop');
+const clientBtns = $$('[data-client-access]');
+
+// Compacta la barra al bajar
+const updateSticky = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+window.addEventListener('scroll', updateSticky, { passive: true });
+updateSticky();
+
+// Panel del menú (celular y tablet) y aviso de acceso clientes
+function toggleMenu(open) {
+  nav.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+}
+function toggleClientPop(open) {
+  clientPop.hidden = !open;
+  clientBtns.forEach(b => b.setAttribute('aria-expanded', open));
+}
+menuBtn.addEventListener('click', () => {
+  toggleClientPop(false);
+  toggleMenu(!nav.classList.contains('open'));
+  if (nav.classList.contains('open')) $('.nav-link', nav).focus({ preventScroll: true });
+});
+clientBtns.forEach(b => b.addEventListener('click', () => {
+  const open = clientPop.hidden;
+  if (nav.classList.contains('open')) { toggleMenu(false); menuBtn.focus(); }
+  toggleClientPop(open);
+}));
+document.addEventListener('click', e => {
+  if (e.target.closest('.nav-link') || !e.target.closest('.header')) { toggleMenu(false); toggleClientPop(false); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (nav.classList.contains('open')) { toggleMenu(false); menuBtn.focus(); }
+  if (!clientPop.hidden) { toggleClientPop(false); clientBtns.find(b => b.offsetParent)?.focus(); }
+});
+
+// Furgón: --stop es la parada (0 a 5); el CSS anima el recorrido en 900 ms
+const navLinks = $$('.nav-link');
+const route = $('.route');
+const vanTrack = $('.van-track');
+let currentStop = 0;
+let vanTimer;
+function goToStop(i) {
+  navLinks.forEach((a, n) => {
+    a.classList.toggle('active', n === i);
+    if (n === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+  });
+  if (i === currentStop) return;
+  navLinks.forEach((a, n) => a.classList.toggle('is-here', n === i));
+  vanTrack.classList.toggle('is-reverse', i < currentStop);
+  vanTrack.classList.add('is-moving');
+  route.style.setProperty('--stop', i);
+  currentStop = i;
+  clearTimeout(vanTimer);
+  vanTimer = setTimeout(() => vanTrack.classList.remove('is-moving', 'is-reverse'), 900);
+}
+
+// Sección visible -> parada. Solo en la portada: el cotizador no es una parada de la ruta.
+if ($('#rastrear')) {
+  const stops = navLinks
+    .map((a, i) => ({ i, el: document.getElementById(a.hash.slice(1) || 'rastrear') }))
+    .filter(s => s.el)
+    .sort((a, b) => a.el.offsetTop - b.el.offsetTop); // orden real en la página
+  const visibleStop = () => {
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) return stops[stops.length - 1].i;
+    const y = window.innerHeight * 0.4;
+    return stops.reduce((cur, s) => (s.el.getBoundingClientRect().top <= y ? s.i : cur), stops[0].i);
+  };
+  let traveling = false; // true mientras dura el scroll iniciado por un enlace
+  let settleTimer, spyTimer, candidate = null;
+  const settle = ms => {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => { traveling = false; goToStop(visibleStop()); }, ms);
+  };
+  // Al elegir un destino, el furgón va directo, sin detenerse en las secciones intermedias
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    const stop = a && stops.find(s => s.el.id === (a.hash.slice(1) || 'rastrear'));
+    if (!stop) return;
+    traveling = true;
+    clearTimeout(spyTimer); candidate = null;
+    goToStop(stop.i);
+    settle(400);
+  });
+  window.addEventListener('scroll', () => {
+    if (traveling) return settle(150);
+    const v = visibleStop();
+    if (v === candidate) return;
+    candidate = v;
+    clearTimeout(spyTimer);
+    spyTimer = setTimeout(() => { goToStop(v); candidate = null; }, 120);
+  }, { passive: true });
+  goToStop(0);
+  window.addEventListener('load', () => goToStop(visibleStop()));
+}
 
 // Pestañas del hero
 function openTab(name) {

@@ -7,7 +7,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-section[id]{scroll-margin-top:70px}
+section[id]{scroll-margin-top:32px}
+section.calc-results[id]{scroll-margin-top:92px}
 body{font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--white);line-height:1.55}
 a{color:inherit;text-decoration:none}
 img,svg{display:block}
@@ -20,18 +21,65 @@ img,svg{display:block}
 .btn-outline-light{border-color:rgba(255,255,255,.5);color:#fff}
 .btn-outline-light:hover{background:rgba(255,255,255,.1)}
 
-/* Header */
-.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.header .container{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--navy);letter-spacing:-.3px}
 .logo img{display:block;height:56px;width:auto}
 .footer .logo img{height:58px}
-.logo small{display:block;font-size:11px;font-weight:600;color:var(--orange);letter-spacing:2px;text-transform:uppercase;margin-top:-3px}
-.nav{display:flex;gap:28px;font-weight:500;font-size:15px;color:var(--muted)}
-.nav a{white-space:nowrap}
-.nav a:hover,.nav a.active{color:var(--navy)}
-.header-cta{display:flex;gap:10px;align-items:center}
-.menu-btn{display:none;background:none;border:0;cursor:pointer;padding:8px}
+
+/* Header "Ruta + Sticky": barra flotante fija; al bajar se compacta (.is-scrolled) */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--header-space:92px}
+.header{position:fixed;inset:0 0 auto;z-index:50;padding-top:16px;pointer-events:none;font-family:"Instrument Sans","Inter",system-ui,sans-serif;transition:padding .24s var(--ease)}
+/* Reserva detrás del menú, para que la portada conserve su distribución */
+.header + .hero::before,.header + .page-head::before{content:"";display:block;height:var(--header-space)}
+.header + .hero::after{top:calc(var(--header-space) - 80px)}
+.header-bar{position:relative;pointer-events:auto;width:min(1320px,100% - 40px);height:80px;margin-inline:auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff;border-radius:20px;box-shadow:0 12px 32px rgba(10,45,82,.18);transition:height .24s var(--ease),background-color .24s,box-shadow .24s}
+.header .logo{flex:none}
+.header .logo img{height:54px;transition:height .24s var(--ease)}
+.header a:focus-visible,.header button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* Ruta: 6 columnas iguales; línea, paradas y furgón comparten esa grilla */
+.nav{flex:0 1 580px}
+.route{--stop:0;--line-y:51px;position:relative;display:grid;grid-template-columns:repeat(6,1fr);height:66px;transition:height .24s var(--ease)}
+.route::before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:var(--line-y);height:2px;margin-top:-1px;border-radius:2px;background:var(--orange);z-index:1;transition:top .24s var(--ease)}
+.nav-link{position:relative;padding-top:12px;text-align:center;white-space:nowrap;font-size:15px;line-height:20px;font-weight:500;color:#26323F;border-radius:10px;transition:color .24s,padding .24s var(--ease)}
+.nav-link::after{content:"";position:absolute;left:50%;top:var(--line-y);z-index:2;box-sizing:border-box;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--orange);background:#fff;transition:top .24s var(--ease),transform .24s var(--ease),background-color .24s,box-shadow .24s}
+.nav-link:hover,.nav-link.active{color:var(--blue)}
+.nav-link.active{font-weight:700}
+.nav-link:hover::after,.nav-link:focus-visible::after{transform:scale(1.25);background:var(--orange);box-shadow:0 0 0 4px rgba(242,174,48,.25)}
+/* La parada donde está el furgón se esconde cuando él llega */
+.nav-link.is-here::after,.nav-link.is-here:hover::after{transform:scale(.3);box-shadow:none;transition-delay:0s,.25s,0s,0s}
+.van-track{position:absolute;z-index:3;left:0;top:var(--line-y);width:calc(100%/6);height:0;pointer-events:none;transform:translateX(calc(var(--stop)*100%));transition:transform .9s var(--ease),top .24s var(--ease)}
+.van{position:absolute;left:50%;top:-12px;margin-left:-28px;transform-origin:28px 50%;transition:transform .24s var(--ease)}
+.van-track.is-reverse .van{transform:scaleX(-1)}
+.van-track.is-moving .van-speed path{animation:van-speed .3s linear infinite alternate}
+.van-track.is-moving .van-speed path:nth-child(2){animation-delay:-.15s}
+@keyframes van-speed{from{transform:translateX(3px)}to{transform:translateX(-3px)}}
+
+/* Botones del header */
+.header-cta{flex:none;display:flex;gap:8px;align-items:center}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 16px;border:0;border-radius:12px;font:700 15px/1 "Archivo","Instrument Sans",sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .24s var(--ease),transform .24s var(--ease),box-shadow .24s var(--ease),height .24s var(--ease)}
+.hbtn svg{flex:none}
+.hbtn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(10,45,82,.16)}
+.hbtn-quote{background:var(--orange);color:var(--navy)}
+.hbtn-quote:hover{background:var(--orange-dark)}
+.hbtn-track{background:var(--blue);color:#fff}
+.hbtn-track:hover{background:#004C8F}
+.hbtn-client{background:var(--blue-soft);color:var(--navy);font-family:"Instrument Sans","Inter",sans-serif;font-weight:500}
+.hbtn-client:hover{background:#D6E4F2}
+.nav-client{display:none}
+.menu-btn{display:none;place-items:center;width:44px;height:44px;background:none;border:0;border-radius:12px;color:var(--navy);cursor:pointer}
+.menu-btn path{transform-origin:12px 12px;transition:transform .24s var(--ease),opacity .24s}
+.menu-btn[aria-expanded="true"] path:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] path:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] path:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.client-pop{position:absolute;right:0;top:calc(100% + 10px);width:min(300px,100%);padding:18px;background:#fff;color:#26323F;border-radius:16px;box-shadow:0 16px 40px rgba(10,45,82,.22);font-size:14px;animation:fade .24s var(--ease)}
+.client-pop strong{color:var(--navy);font-size:15px}
+.client-pop a{color:var(--blue);font-weight:700;overflow-wrap:anywhere}
+
+/* Estado compacto */
+.header.is-scrolled{padding-top:10px}
+.is-scrolled .header-bar{height:64px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(10,45,82,.16)}
+.is-scrolled .logo img{height:44px}
+.is-scrolled .hbtn{height:42px}
 
 /* Hero */
 .hero{background:linear-gradient(115deg,var(--blue) 0%,var(--navy) 70%);color:#fff;position:relative;overflow:hidden}
@@ -198,10 +246,30 @@ section.trust{padding:0;background:#fff;border-bottom:1px solid var(--line)}
 .why h3{font-size:18px;color:var(--navy);margin-bottom:8px;line-height:1.3}
 .why p{color:var(--muted);font-size:15px}
 
+@media (min-width:1101px){
+  .is-scrolled .route{--line-y:42px;height:56px}
+  .is-scrolled .nav-link{padding-top:7px}
+}
+@media (min-width:1241px){
+  .header-cta::before{content:"";width:1px;height:34px;margin-right:12px;background:var(--line)}
+}
+@media (min-width:1101px) and (max-width:1240px){
+  .header-cta .hbtn-client{width:46px;padding:0}
+  .header-cta .hbtn-client span{display:none}
+}
+/* Menú compacto: panel lateral con la ruta en vertical */
 @media (max-width:1100px){
-  .nav{display:none}
-  .menu-btn{display:block}
-  .nav.open{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:#fff;padding:20px 16px;border-bottom:1px solid var(--line);gap:16px}
+  .menu-btn{display:grid}
+  .nav{position:absolute;right:0;top:calc(100% + 10px);width:min(270px,100%);max-height:calc(100vh - 110px);overflow-y:auto;padding:14px;background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(10,45,82,.22);visibility:hidden;opacity:0;transform:translateX(16px);transition:opacity .24s var(--ease),transform .24s var(--ease),visibility 0s .24s}
+  .nav.open{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+  .route{height:auto;grid-template-columns:1fr;grid-auto-rows:46px}
+  .route::before{left:33px;right:auto;top:23px;bottom:23px;width:2px;height:auto;margin:0 0 0 -1px}
+  .nav-link{padding:0 12px 0 72px;text-align:left;font-size:16px;line-height:46px}
+  .nav-link::after{left:33px;top:50%}
+  .nav-link:hover,.nav-link.active{background:var(--blue-soft)}
+  .van-track{top:0;width:66px;height:46px;transform:translateY(calc(var(--stop)*100%))}
+  .van{top:12px}
+  .van-track.is-reverse .van{transform:none}
 }
 @media (max-width:980px){
   .hero .container,.about,.contact-grid,.quote-layout{grid-template-columns:1fr}
@@ -211,7 +279,18 @@ section.trust{padding:0;background:#fff;border-bottom:1px solid var(--line)}
   .aside{position:static}
 }
 @media (max-width:760px){
-  .header-cta .btn-ghost{display:none}
+  :root{--header-space:78px}
+  .header{padding-top:12px}
+  .header-bar{width:calc(100% - 24px);height:66px;padding:0 8px 0 14px;gap:8px;border-radius:18px}
+  .header .logo img{height:44px}
+  .is-scrolled .header-bar{height:58px}
+  .is-scrolled .logo img{height:40px}
+  .header-cta{gap:6px}
+  .header-cta .hbtn-client{display:none}
+  .nav-client{display:flex;width:100%;margin-top:12px}
+  .header-cta .hbtn{height:42px;padding:0 13px}
+  .header-cta .hbtn-track{width:42px;padding:0}
+  .header-cta .hbtn-track span{display:none}
   .grid-3,.steps,.grid-2,.footer-grid,.trust-grid{grid-template-columns:1fr}
   .choice-group{grid-template-columns:1fr}
   section{padding:60px 0}
@@ -257,3 +336,8 @@ section.trust{padding:0;background:#fff;border-bottom:1px solid var(--line)}
 .demo-note{margin-top:18px;font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px}
 @media (max-width:980px){.calc-layout,.calc-layout.has-results{grid-template-columns:1fr}}
 @media (max-width:760px){.dims{grid-template-columns:1fr 1fr}.rates{grid-template-columns:1fr;gap:22px}.calc-card{padding:22px}}
+@media (max-width:359px){.header-cta .hbtn-quote svg{display:none}.header .logo img,.is-scrolled .logo img{height:36px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .header,.header *,.header *::before,.header *::after{transition:none!important;animation:none!important}
+}
