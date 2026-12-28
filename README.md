@@ -9,3 +9,9 @@ Sitio estático (HTML, CSS y JavaScript) publicado con GitHub Pages.
 - `styles.css`, `script.js` — estilos e interacciones.
 
 Para cambiar el correo de destino, edita `CONTACT_EMAIL` al inicio de `script.js`. Teléfono y correo de contacto en los HTML son provisorios.
+
+## Sección Servicios
+
+- Las tarjetas están en `index.html` (`#servicios`). La ruta curva se calcula en `script.js` desde la posición real de cada punto de conexión, así que sigue unida al cambiar el ancho o el contenido.
+- "Consultar servicio" lleva a Contacto y sugiere un mensaje; nunca reemplaza lo que el cliente ya escribió sin preguntarle, ni envía nada solo.
+- Fotos provisorias en `img/servicios/` (960×480, WebP). Para usar fotos propias, reemplazar el archivo con el mismo nombre. Origen: Pexels 9749472 (retocada), 1098745, 8994766 y 18459049.

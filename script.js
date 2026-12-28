@@ -140,8 +140,9 @@ const contactForm = $('#contactForm');
 if (contactForm) {
   contactForm.addEventListener('submit', e => {
     e.preventDefault();
-    const body = `Nombre: ${$('#cName').value}\nEmpresa: ${$('#cCompany').value}\nCorreo: ${$('#cEmail').value}\nTeléfono: ${$('#cPhone').value}\n\n${$('#cMsg').value}`;
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Contacto web - ' + $('#cName').value)}&body=${encodeURIComponent(body)}`;
+    const service = contactForm.dataset.service || '';
+    const body = `${service ? `Servicio consultado: ${service}\n` : ''}Nombre: ${$('#cName').value}\nEmpresa: ${$('#cCompany').value}\nCorreo: ${$('#cEmail').value}\nTeléfono: ${$('#cPhone').value}\n\n${$('#cMsg').value}`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Contacto web - ' + (service ? service + ' - ' : '') + $('#cName').value)}&body=${encodeURIComponent(body)}`;
     $('#contactOk').style.display = 'block';
   });
 }
@@ -212,5 +213,103 @@ if (calcForm) {
       // En pantallas angostas las tarifas quedan debajo: bajamos hasta ellas
       if (window.innerWidth <= 980) results.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  });
+}
+
+// ---------- Servicios: ruta curva + bulto ----------
+const svcMap = $('#svcMap');
+if (svcMap) {
+  const svcs = $$('.svc', svcMap);
+  const box = $('.svc-box', svcMap);
+  const line = $('.route-line', svcMap);
+  const bed = $('.route-bed', svcMap);
+  let at = 0;
+  let stopsPct = [0, 0, 0, 0];
+
+  // Traza la curva a partir de la posición real del punto de conexión de cada tarjeta
+  function drawRoute() {
+    const o = svcMap.getBoundingClientRect();
+    const pts = svcs.map((s, i) => {
+      const n = $('.svc-node', s).getBoundingClientRect(), r = s.getBoundingClientRect();
+      return { x: n.left + n.width / 2 - o.left, y: n.top + n.height / 2 - o.top, top: r.top - o.top, bottom: r.bottom - o.top, out: i % 2 ? -1 : 1 };
+    });
+    const stacked = window.matchMedia('(max-width:860px)').matches;
+    const parts = [`M${pts[0].x} ${pts[0].y}`];
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      if (stacked) { // baja por el margen, cruza entre las dos tarjetas y entra a la siguiente
+        const ax = a.x + a.out * 17, bx = b.x + b.out * 17;
+        parts.push(`C${a.x} ${a.y + 26} ${ax} ${a.y + 22} ${ax} ${a.y + 52}L${ax} ${a.bottom - 14}C${ax} ${b.top + 24} ${bx} ${a.bottom - 24} ${bx} ${b.top + 14}L${bx} ${b.y - 40}C${bx} ${b.y - 18} ${b.x} ${b.y - 20} ${b.x} ${b.y}`);
+      } else {
+        const k = (b.y - a.y) * 0.95;
+        parts.push(`C${a.x} ${a.y + k} ${b.x} ${b.y - k} ${b.x} ${b.y}`);
+      }
+    }
+    const lens = parts.map((_, i) => {
+      line.setAttribute('d', parts.slice(0, i + 1).join(''));
+      return i ? line.getTotalLength() : 0;
+    });
+    const d = parts.join('');
+    bed.setAttribute('d', d);
+    stopsPct = lens.map(l => (l / lens[lens.length - 1]) * 100);
+    box.style.setProperty('--trip', '0s'); // al redimensionar se reubica sin animar
+    box.style.offsetPath = `path("${d}")`;
+    box.style.offsetDistance = stopsPct[at] + '%';
+    box.classList.add('is-ready');
+  }
+  function selectService(i) {
+    if (i === at) return;
+    box.style.setProperty('--trip', [0, 0.9, 1.3, 1.7][Math.abs(i - at)] + 's');
+    at = i;
+    svcs.forEach((s, n) => {
+      s.classList.toggle('is-active', n === i);
+      $('.svc-name', s).setAttribute('aria-expanded', n === i);
+    });
+    box.style.offsetDistance = stopsPct[i] + '%';
+  }
+  svcs.forEach((s, i) => {
+    let t;
+    s.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') t = setTimeout(() => selectService(i), 90); });
+    s.addEventListener('pointerleave', () => clearTimeout(t));
+    s.addEventListener('click', () => selectService(i));
+    $('.svc-name', s).addEventListener('focus', e => { if (e.target.matches(':focus-visible')) selectService(i); });
+  });
+  new ResizeObserver(drawRoute).observe(svcMap);
+}
+
+// "Consultar servicio": usa el formulario de Contacto y nunca pisa lo que escribió el cliente
+const consultTag = $('#consultTag');
+if (consultTag) {
+  const msg = $('#cMsg'), ask = $('#consultAsk');
+  let suggested = '', pending = '';
+  const setService = name => {
+    contactForm.dataset.service = name;
+    $('#consultName').textContent = name;
+    consultTag.hidden = !name;
+  };
+  const fill = text => { msg.value = suggested = text; };
+  $$('[data-consult]').forEach(a => a.addEventListener('click', e => {
+    const name = a.dataset.consult;
+    pending = `Hola, quisiera recibir más información sobre el servicio ${name} de Air Express Cargo. Me gustaría conocer las condiciones y disponibilidad del servicio.`;
+    setService(name);
+    const own = msg.value.trim() && msg.value !== suggested;
+    if (!own) fill(pending);
+    ask.hidden = !own || msg.value.includes(pending);
+    // En celular el formulario queda bajo los datos de contacto: vamos directo a él
+    if (window.innerWidth <= 980) { e.preventDefault(); contactForm.scrollIntoView(); }
+  }));
+  ask.addEventListener('click', e => {
+    const choice = e.target.dataset.ask;
+    if (!choice) return;
+    if (choice === 'replace') fill(pending);
+    if (choice === 'add') msg.value = msg.value.trimEnd() + '\n\n' + pending;
+    ask.hidden = true;
+    msg.focus();
+  });
+  $('#consultClear').addEventListener('click', () => {
+    if (msg.value === suggested) fill('');
+    setService('');
+    ask.hidden = true;
+    msg.focus();
   });
 }

@@ -7,7 +7,7 @@
 <meta name="description" content="Air Express Cargo: transporte de carga aérea express y terrestre desde 2015. Casa matriz en Punta Arenas y bodega en Santiago. Rastrea tu envío o solicita una cotización.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo:wght@700&family=Instrument+Sans:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
@@ -111,47 +111,82 @@
   </div>
 </section>
 
-<section id="servicios">
+<section id="servicios" class="services">
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Servicios</span>
-      <h2>Soluciones logísticas para cada tipo de carga</h2>
-      <p>Desde un documento urgente hasta contenedores completos, gestionamos el transporte y los trámites.</p>
+    <div class="svc-head">
+      <div><span class="eyebrow">Servicios</span><h2>Nuestros servicios</h2></div>
+      <p>Cuatro formas de mover tu carga dentro y fuera de Chile. Elige una para ver el detalle y consultar.</p>
     </div>
-    <div class="grid-3">
-      <article class="card">
-        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16l20-8-6 12-3-5-5 3z"/></svg></div>
-        <h3>Carga aérea</h3>
-        <p>Importación y exportación por vía aérea con conexiones a los principales aeropuertos del mundo.</p>
-        <ul><li>Carga general y consolidada</li><li>Envíos urgentes</li></ul>
+    <div class="svc-map" id="svcMap">
+      <svg class="svc-route" aria-hidden="true"><path class="route-bed"/><path class="route-line"/></svg>
+      <article class="svc is-active" data-service="Aéreo Prime">
+        <div class="svc-card">
+          <div class="svc-photo"><img src="img/servicios/aereo-prime.webp" alt="Pallets de carga junto a la puerta de bodega de un avión" width="960" height="480" loading="lazy"></div>
+          <div class="svc-body">
+            <h3><button type="button" class="svc-name" aria-expanded="true" aria-controls="svc-1">Aéreo Prime</button></h3>
+            <p>Por avión, en 24 a 48 horas desde el retiro de tu carga.</p>
+            <div class="svc-more" id="svc-1"><div>
+              <ul><li>Bultos de hasta 110 kg</li><li>Retiro y entrega incluidos</li></ul>
+              <a href="#contacto" class="svc-cta" data-consult="Aéreo Prime">Consultar servicio<span class="sr-only">: Aéreo Prime</span></a>
+            </div></div>
+          </div>
+        </div>
+        <span class="svc-node" aria-hidden="true"></span>
       </article>
-      <article class="card">
-        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l2 3h14l2-3"/><path d="M5 17V9h14v8"/><path d="M9 9V5h6v4"/><path d="M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></svg></div>
-        <h3>Carga marítima</h3>
-        <p>Contenedores completos (FCL) y carga consolidada (LCL) con seguimiento en cada etapa.</p>
-        <ul><li>FCL y LCL</li><li>Coordinación portuaria</li></ul>
+      <article class="svc" data-service="Aéreo Overnight">
+        <div class="svc-card">
+          <div class="svc-photo"><img src="img/servicios/aereo-overnight.webp" alt="Avión en la losa de un aeropuerto al anochecer" width="960" height="480" loading="lazy"></div>
+          <div class="svc-body">
+            <h3><button type="button" class="svc-name" aria-expanded="false" aria-controls="svc-2">Aéreo Overnight</button></h3>
+            <p>Por avión, llega al día siguiente: menos de 24 horas.</p>
+            <div class="svc-more" id="svc-2"><div>
+              <ul><li>Bultos de hasta 25 kg</li><li>Retiro y entrega incluidos</li></ul>
+              <a href="#contacto" class="svc-cta" data-consult="Aéreo Overnight">Consultar servicio<span class="sr-only">: Aéreo Overnight</span></a>
+            </div></div>
+          </div>
+        </div>
+        <span class="svc-node" aria-hidden="true"></span>
       </article>
-      <article class="card">
-        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></div>
-        <h3>Courier internacional</h3>
-        <p>Envíos de documentos y paquetes puerta a puerta, con tiempos de tránsito cortos.</p>
-        <ul><li>Puerta a puerta</li><li>Muestras y repuestos</li></ul>
+      <article class="svc" data-service="Transporte Expreso Terrestre">
+        <div class="svc-card">
+          <div class="svc-photo"><img src="img/servicios/expreso-terrestre.webp" alt="Camión blanco en una carretera" width="960" height="480" loading="lazy"></div>
+          <div class="svc-body">
+            <h3><button type="button" class="svc-name" aria-expanded="false" aria-controls="svc-3">Transporte Expreso Terrestre</button></h3>
+            <p>La opción más económica cuando no hay apuro: 4 a 5 días hábiles.</p>
+            <div class="svc-more" id="svc-3"><div>
+              <ul><li>Salida todos los viernes</li><li>Retiro y entrega incluidos</li></ul>
+              <a href="#contacto" class="svc-cta" data-consult="Transporte Expreso Terrestre">Consultar servicio<span class="sr-only">: Transporte Expreso Terrestre</span></a>
+            </div></div>
+          </div>
+        </div>
+        <span class="svc-node" aria-hidden="true"></span>
       </article>
-      <article class="card">
-        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div>
-        <h3>Gestión aduanera</h3>
-        <p>Apoyo en documentación y coordinación con agentes de aduana para que tu carga no se detenga.</p>
+      <article class="svc" data-service="Transporte Internacional">
+        <div class="svc-card">
+          <div class="svc-photo"><img src="img/servicios/internacional.webp" alt="Ala de un avión sobre las nubes" width="960" height="480" loading="lazy"></div>
+          <div class="svc-body">
+            <h3><button type="button" class="svc-name" aria-expanded="false" aria-controls="svc-4">Transporte Internacional</button></h3>
+            <p>Importación y exportación por vía aérea.</p>
+            <div class="svc-more" id="svc-4"><div>
+              <ul><li>Documentos y paquetes puerta a puerta</li><li>Apoyo en documentación y aduana</li></ul>
+              <a href="#contacto" class="svc-cta" data-consult="Transporte Internacional">Consultar servicio<span class="sr-only">: Transporte Internacional</span></a>
+            </div></div>
+          </div>
+        </div>
+        <span class="svc-node" aria-hidden="true"></span>
       </article>
-      <article class="card">
-        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-        <h3>Transporte nacional</h3>
-        <p>Retiro y entrega en bodega, conectando el tramo internacional con tu operación local.</p>
-      </article>
-      <article class="card">
-        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
-        <h3>Almacenaje</h3>
-        <p>Bodegaje temporal, consolidación y preparación de carga antes del despacho.</p>
-      </article>
+      <span class="svc-box" aria-hidden="true">
+        <svg viewBox="0 0 48 50" width="46" height="48">
+          <ellipse cx="24" cy="45" rx="17" ry="3.5" fill="#0A2D52" opacity=".18"/>
+          <path fill="#EBCB9C" d="M24 4 43 13 24 22 5 13z"/>
+          <path fill="#D3A56A" d="M5 13 24 22V44L5 34.5z"/>
+          <path fill="#B98748" d="M43 13 24 22V44l19-9.5z"/>
+          <path fill="#005BAA" d="M12 9.7 31 18.7l5-2.4L17 7.3z"/>
+          <path fill="#004887" d="M31 18.7l5-2.4v7.2l-5 2.4z"/>
+          <path fill="#fff" d="M8.5 25.5l8 3.9v6.3l-8-3.9z"/>
+          <path stroke="#005BAA" stroke-width="1.3" d="M10 28.4l5 2.4M10 30.9l3.5 1.7" fill="none"/>
+        </svg>
+      </span>
     </div>
   </div>
 </section>
@@ -270,7 +305,12 @@
         <div class="field"><label for="cEmail">Correo</label><input id="cEmail" type="email" required></div>
         <div class="field"><label for="cPhone">Teléfono</label><input id="cPhone" type="tel"></div>
       </div>
+      <p class="consult-tag" id="consultTag" role="status" hidden>Consulta sobre: <strong id="consultName"></strong><button type="button" id="consultClear" aria-label="Quitar el servicio de la consulta">×</button></p>
       <div class="field"><label for="cMsg">Mensaje</label><textarea id="cMsg" rows="4" required></textarea></div>
+      <div class="consult-ask" id="consultAsk" role="status" hidden>
+        <p>Ya tienes un mensaje escrito. ¿Qué hacemos con el texto sugerido?</p>
+        <div><button type="button" data-ask="keep">Mantener el mío</button><button type="button" data-ask="add">Agregarlo al final</button><button type="button" data-ask="replace">Reemplazar</button></div>
+      </div>
       <button class="btn btn-primary">Enviar mensaje</button>
       <p class="hint" id="contactOk" style="margin-top:12px;display:none;color:#1e9e5a">¡Gracias! Se abrirá tu correo para enviar el mensaje.</p>
     </form>
@@ -292,6 +332,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=8"></script>
+<script src="script.js?v=9"></script>
 </body>
 </html>
