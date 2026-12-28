@@ -34,13 +34,17 @@ menuBtn.addEventListener('click', () => {
   if (nav.classList.contains('open')) $('.nav-link', nav).focus({ preventScroll: true });
 });
 clientBtns.forEach(b => b.addEventListener('click', () => {
-  const open = clientPop.hidden;
-  if (nav.classList.contains('open')) { toggleMenu(false); menuBtn.focus(); }
-  toggleClientPop(open);
+  toggleClientPop(clientPop.hidden);
 }));
+// Al tocar una sección el panel sigue abierto, para ver viajar al furgón.
+// Se cierra con la X, tocando fuera o al deslizar la página con el dedo.
 document.addEventListener('click', e => {
-  if (e.target.closest('.nav-link') || !e.target.closest('.header')) { toggleMenu(false); toggleClientPop(false); }
+  if (!e.target.closest('.nav, #menuBtn')) toggleMenu(false);
+  if (e.target.closest('.nav-link') || !e.target.closest('.header')) toggleClientPop(false);
 });
+['touchmove', 'wheel'].forEach(ev => document.addEventListener(ev, e => {
+  if (nav.classList.contains('open') && !e.target.closest('.header')) toggleMenu(false);
+}, { passive: true }));
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (nav.classList.contains('open')) { toggleMenu(false); menuBtn.focus(); }
