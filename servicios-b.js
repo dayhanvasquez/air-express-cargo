@@ -28,6 +28,7 @@
     <div class="hub-side">
       <h3>¿Por qué ruta se mueve tu carga?</h3>
       <div class="hub-list">
+        <span class="hub-glow" aria-hidden="true"></span>
         <svg class="hub-route" aria-hidden="true"><path class="hub-base"/><path class="hub-done"/>${services.map(() => '<circle r="6"/>').join('')}</svg>
         ${services.map(s => `<button type="button" class="hub-opt">
           <img src="${s.photo}" alt="" width="960" height="480" loading="lazy">
@@ -50,7 +51,7 @@
   const list = root.querySelector('.hub-list'), detail = root.querySelector('.hub-detail');
   const base = root.querySelector('.hub-base'), done = root.querySelector('.hub-done');
   const box = root.querySelector('.hub-box'), boxArt = box.firstElementChild;
-  const cta = root.querySelector('.hub-cta');
+  const cta = root.querySelector('.hub-cta'), glow = root.querySelector('.hub-glow');
   boxArt.setAttribute('width', 42);
   boxArt.setAttribute('height', 42);
   let active = 0, stops = [], total = 0;
@@ -59,6 +60,8 @@
     list.style.setProperty('--trip', secs + 's');
     box.style.offsetDistance = stops[active] + 'px';
     done.style.strokeDashoffset = total - stops[active];
+    glow.style.height = opts[active].offsetHeight + 'px';
+    glow.style.transform = `translateY(${opts[active].offsetTop}px)`;
   };
   // Curva suave que pasa por el centro real de cada opción
   const draw = () => {
