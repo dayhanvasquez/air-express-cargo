@@ -1,5 +1,5 @@
 /* PRUEBA: selector entre versiones de Inicio. Va sobre la portada, bajo el menú, y se queda ahí al bajar. */
-html:not([data-inicio="1"]) .services{visibility:hidden} /* evita ver la otra versión mientras carga */
+html:not([data-inicio="4"]) .services{visibility:hidden} /* evita ver la otra versión mientras carga */
 .inicio-pick{position:absolute;z-index:5;top:104px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.28);border-radius:99px;background:rgba(10,45,82,.55);font:500 13px/20px "Instrument Sans","Inter",system-ui,sans-serif;white-space:nowrap}
 .inicio-pick a{padding:5px 14px;border-radius:99px;color:#fff;transition:background-color .24s}
 .inicio-pick a:hover{background:rgba(255,255,255,.16)}

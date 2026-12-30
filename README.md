@@ -22,11 +22,11 @@ Es una sola página, `index.html`, con el mismo header, portada, secciones, cont
 
 | Dirección | Servicios | Archivos |
 |---|---|---|
-| `/` o `?inicio=1` | Ruta dinámica | `index.html`, `styles.css`, `script.js` |
-| `?inicio=2` | Diseño híbrido | `servicios-hibrido.css` y `.js` |
+| `/` o `?inicio=1` | Tarjetas que se expanden en su lugar | `servicios-bento.css` y `.js` |
+| `?inicio=2` | Las mismas tarjetas, que se reorganizan | `servicios-bento.css` y `.js` |
 | `?inicio=3` | Centro de rutas | `servicios-centro-rutas.css` y `.js` |
+| `?inicio=4` | Ruta dinámica (guardada, fuera del selector) | `index.html`, `styles.css`, `script.js` |
 
 `inicio.js` toma los datos de las tarjetas de `index.html`, reemplaza la sección cuando corresponde, dibuja el selector y mantiene la versión al ir y volver del cotizador.
 
-- **Si queda Inicio 1:** borrar lo marcado `PRUEBA` en `index.html` y `cotizar.html`, los archivos `inicio.*`, `servicios-*` y las fotos `*-grande.webp`.
-- **Si queda otra:** pasar antes su sección a `index.html` como definitiva.
+Las tarjetas de `index.html` son la fuente de los datos de todas las versiones. Al elegir una, pasar su sección a `index.html` como definitiva y borrar lo marcado `PRUEBA`, `inicio.*` y los archivos de las otras.

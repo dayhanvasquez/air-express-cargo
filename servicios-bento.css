@@ -1,0 +1,65 @@
+/* Inicio 1 e Inicio 2: Servicios como tarjetas que se expanden. Todo usa el prefijo "bto-".
+   servicios-bento.js calcula posiciones y tamaños; aquí solo va el aspecto. */
+.bto{padding:60px 0 32px;background:#fff;color:#26323F;font-family:"Instrument Sans","Inter",system-ui,sans-serif}
+.bto .svc-head{margin-bottom:28px}
+.bto-stage{position:relative;height:600px;overflow-anchor:none}
+
+.bto-card{position:absolute;left:0;top:0;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 0 0 1px #DCE6F1,0 6px 20px rgba(10,45,82,.10);transition:background-color .4s ease,box-shadow .3s ease}
+.bto-card.is-hero{background:#0A2D52;box-shadow:0 0 0 1px #0A2D52,0 18px 40px rgba(10,45,82,.18)}
+/* La foto va sobre los textos: al reacomodarse, los descubre en vez de cruzarse con ellos */
+.bto-photo{position:absolute;left:0;top:0;z-index:2;pointer-events:none;overflow:hidden;background:#E6EFF8}
+.bto-photo img{width:100%;height:100%;object-fit:cover}
+
+/* Arco de marca: une la foto con el bloque marino, abajo o al costado */
+.bto-arc{position:absolute;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s ease}
+.bto-arc-h{left:-1px;top:calc(var(--ph) - 70px);width:calc(100% + 2px);height:72px}
+.bto-arc-v{top:-1px;left:calc(var(--pw) - 70px);width:72px;height:calc(100% + 2px)}
+.is-hero.is-col .bto-arc-h,.is-hero.is-row .bto-arc-v{opacity:1}
+
+/* Un botón cubre toda la tarjeta: abre y cierra con clic, toque o teclado */
+.bto-hit{position:absolute;inset:0;z-index:0;width:100%;border:0;border-radius:20px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bto-hit:focus-visible{outline:none}
+.bto-card::after{content:"";position:absolute;inset:0;z-index:4;border-radius:20px;pointer-events:none}
+.bto-card:has(.bto-hit:focus-visible)::after{box-shadow:inset 0 0 0 4px #005BAA,inset 0 0 0 7px #fff}
+.bto-text{position:absolute;left:0;top:0;z-index:1;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .16s ease,visibility 0s .16s}
+.bto-text.is-on{visibility:visible;opacity:1;transition:opacity .28s ease .1s}
+.bto-full.is-on{transition-delay:.22s}
+.bto-mini b{display:block;font:700 19px/1.22 "Archivo","Inter",sans-serif;color:#0A2D52}
+.bto-mini span{display:block;margin-top:5px;font-size:15px;line-height:1.4;color:#56657A}
+.bto-mini.no-desc span{display:none}
+.bto-full h3{font:700 30px/1.15 "Archivo","Inter",sans-serif;letter-spacing:-.4px;color:#fff}
+.bto-full p{margin-top:8px;font-size:17px;line-height:1.5;color:#E6EFF8}
+.bto-full ul{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px;list-style:none;font-size:15px;line-height:1.5;color:#E6EFF8}
+.bto-full li{position:relative;padding-left:15px}
+.bto-full li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:#F2AE30}
+.bto-cta{display:inline-block;margin-top:20px;padding:0 24px;border-radius:12px;background:#F2AE30;color:#0A2D52;font-weight:700;font-size:16px;line-height:48px;pointer-events:auto;transition:background-color .24s}
+.bto-cta:hover{background:#FFC04D}
+.bto-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.bto-go,.bto-less{position:absolute;right:16px;z-index:3;pointer-events:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;opacity:0;transition:opacity .2s ease,background-color .24s,color .24s}
+.bto-go{bottom:16px;background:#E6EFF8;color:#005BAA}
+.bto-less{top:16px;background:rgba(10,45,82,.72);color:#fff}
+.bto-go svg{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.has-go .bto-go,.is-active .bto-less{opacity:1;transition-delay:.2s,0s,0s}
+
+/* Al pasar el cursor solo hay una respuesta leve; nada cambia de tamaño */
+@media (hover:hover){
+  .bto-card:not(.is-hero):hover{box-shadow:0 0 0 1.5px #F2AE30,0 14px 30px rgba(10,45,82,.16)}
+  .bto-card.is-hero:hover{box-shadow:0 0 0 1px #0A2D52,0 22px 46px rgba(10,45,82,.26)}
+  .bto-card:hover .bto-go svg{transform:translateX(3px)}
+}
+
+/* Espacio siempre reservado: el botón aparece sin mover la página */
+.bto-foot{display:flex;justify-content:center;height:44px;margin-top:20px}
+.bto-reset{display:inline-flex;align-items:center;gap:9px;padding:0 18px;border:1px solid #C9D9EA;border-radius:99px;background:#fff;color:#005BAA;font:500 15px/42px "Instrument Sans","Inter",system-ui,sans-serif;cursor:pointer;visibility:hidden;opacity:0;transition:opacity .25s ease,visibility 0s .25s,background-color .24s}
+.bto-reset.is-on{visibility:visible;opacity:1;transition:opacity .25s ease,background-color .24s}
+.bto-reset:hover{background:#E6EFF8}
+.bto-reset:focus-visible{outline:3px solid #005BAA;outline-offset:3px}
+
+@media (max-width:900px){
+  .bto-stage{height:auto}
+  .bto-full h3{font-size:26px}
+  .bto-full p{font-size:16px}
+}
+@media (max-width:860px){.bto{padding:52px 0 20px}}
+@media (prefers-reduced-motion:reduce){.bto *,.bto-card{transition:none!important}}
