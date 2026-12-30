@@ -1,11 +1,6 @@
-// PRUEBA TEMPORAL: Servicios, Propuesta B (Centro de rutas).
-// Lee nombres, textos y fotos de la Propuesta A (solo lectura), para que ambas digan lo mismo.
-// Se carga antes que script.js: así el botón queda conectado al mismo formulario de Contacto.
-(() => {
-  const root = document.querySelector('.hub-panel');
-  const source = [...document.querySelectorAll('#servicios .svc')];
-  if (!root || !source.length) return;
-
+// Inicio 3 (guardado, sin enlace en el selector): Servicios como Centro de rutas.
+// inicio.js entrega el contenedor y los datos, que salen de las tarjetas de index.html.
+Servicios[3] = { clase: 'hub', montar(root, services, box0) {
   // Resumen corto de cada opción, tomado de la misma información de las tarjetas
   const brief = {
     'Aéreo Prime': '24 a 48 horas',
@@ -13,16 +8,6 @@
     'Transporte Expreso Terrestre': '4 a 5 días hábiles',
     'Transporte Internacional': 'Importación y exportación',
   };
-  const services = source.map(s => {
-    const img = s.querySelector('.svc-photo img');
-    return {
-      name: s.dataset.service,
-      desc: s.querySelector('.svc-body > p').textContent,
-      items: [...s.querySelectorAll('.svc-more li')].map(li => li.textContent),
-      photo: img.getAttribute('src'),
-      alt: img.alt,
-    };
-  });
 
   root.innerHTML = `
     <div class="hub-side">
@@ -35,7 +20,7 @@
           <span><b>${s.name}</b><small>${brief[s.name] || ''}</small></span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>`).join('')}
-        <span class="hub-box" aria-hidden="true">${document.querySelector('#servicios .svc-box svg').outerHTML}</span>
+        <span class="hub-box" aria-hidden="true">${box0}</span>
       </div>
     </div>
     <div class="hub-detail">
@@ -106,4 +91,4 @@
   }));
   render();
   new ResizeObserver(draw).observe(list);
-})();
+} };

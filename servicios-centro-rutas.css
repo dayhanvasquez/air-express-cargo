@@ -1,17 +1,6 @@
-/* ==========================================================================
-   PRUEBA TEMPORAL: Servicios, Propuesta B (Centro de rutas).
-   Todo lo de esta prueba usa el prefijo "hub-" o "prueba-". Ver README.
-   ========================================================================== */
-
-/* Etiquetas "Propuesta A / B": no ocupan espacio ni tocan las secciones */
-.prueba-tag{position:relative;z-index:2;height:0;pointer-events:none}
-.prueba-tag span{position:absolute;top:60px;left:108px;padding:3px 10px;border:1px solid #C9D9EA;border-radius:99px;background:#fff;color:#0A2D52;font:500 12px/18px "Instrument Sans","Inter",system-ui,sans-serif;white-space:nowrap}
-
+/* Inicio 3 (guardado): Servicios como Centro de rutas. Todo usa el prefijo "hub-". */
 .hub{padding:60px 0 84px;background:#fff;color:#26323F;font-family:"Instrument Sans","Inter",system-ui,sans-serif}
-.hub-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 48px;margin-bottom:28px}
-.hub-head .eyebrow{margin-bottom:4px}
-.hub-head h2{font:700 clamp(28px,3.5vw,38px)/1.15 "Archivo","Inter",sans-serif;letter-spacing:-.6px;color:#0A2D52}
-.hub-head p{max-width:440px;color:#56657A;font-size:16px}
+.hub .svc-head{margin-bottom:28px}
 
 /* Sin contenedor: las dos columnas van directo sobre el fondo de la página */
 .hub-panel{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:56px}
@@ -71,10 +60,7 @@
   .hub-opt img{width:68px}
 }
 @media (max-width:860px){
-  .prueba-tag span{top:52px}
   .hub{padding:52px 0 60px}
-  .hub-head{display:block}
-  .hub-head p{margin-top:8px}
   .hub-panel{grid-template-columns:minmax(0,1fr);gap:24px}
   .hub-side{margin-left:-4px}
   .hub-side h3{margin:0 0 12px 62px;font-size:20px}

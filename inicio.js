@@ -1,0 +1,45 @@
+// PRUEBA: versiones de Inicio. La dirección (?inicio=1, 2) decide qué sección de Servicios se ve.
+(() => {
+  const asked = new URLSearchParams(location.search).get('inicio');
+  const version = document.documentElement.dataset.inicio || asked;
+
+  // Al ir al cotizador y volver, se mantiene la versión
+  if (/^[123]$/.test(asked)) {
+    document.querySelectorAll('a[href^="index.html"],a[href^="cotizar.html"]').forEach(a => {
+      const [page, hash] = a.getAttribute('href').split('#');
+      a.setAttribute('href', `${page}?inicio=${asked}${hash ? '#' + hash : ''}`);
+    });
+  }
+
+  const base = document.querySelector('#servicios');
+  if (!base) return; // cotizar.html
+
+  const pick = document.createElement('nav');
+  pick.className = 'inicio-pick';
+  pick.setAttribute('aria-label', 'Versión de Inicio');
+  pick.innerHTML = [['1', 'Ruta dinámica'], ['2', 'Diseño híbrido']]
+    .map(([n, name]) => `<a href="?inicio=${n}"${n === version ? ' aria-current="page"' : ''}>Inicio ${n} — ${name}</a>`).join('');
+  document.body.append(pick);
+
+  const design = Servicios[version];
+  if (!design) return; // Inicio 1: la sección de index.html queda tal cual
+
+  const services = [...base.querySelectorAll('.svc')].map(s => {
+    const img = s.querySelector('.svc-photo img');
+    return {
+      name: s.dataset.service,
+      desc: s.querySelector('.svc-body > p').textContent,
+      items: [...s.querySelectorAll('.svc-more li')].map(li => li.textContent),
+      photo: img.getAttribute('src'),
+      alt: img.alt,
+    };
+  });
+  const section = document.createElement('section');
+  section.className = design.clase;
+  section.innerHTML = `<div class="container">${base.querySelector('.svc-head').outerHTML}<div class="${{ hyb: 'hyb-grid', hub: 'hub-panel' }[design.clase]}"></div></div>`;
+  const boxArt = base.querySelector('.svc-box svg').outerHTML;
+  // La reemplaza y toma su id: "Servicios" en el menú siempre lleva a la que se ve
+  base.replaceWith(section);
+  section.id = 'servicios';
+  design.montar(section.querySelector('.container').lastElementChild, services, boxArt);
+})();

@@ -16,9 +16,17 @@ Para cambiar el correo de destino, edita `CONTACT_EMAIL` al inicio de `script.js
 - "Consultar servicio" lleva a Contacto y sugiere un mensaje; nunca reemplaza lo que el cliente ya escribió sin preguntarle, ni envía nada solo.
 - Fotos provisorias en `img/servicios/` (960×480, WebP). Para usar fotos propias, reemplazar el archivo con el mismo nombre. Origen: Pexels 9749472 (retocada), 1098745, 8994766 y 18459049.
 
-## Prueba comparativa de Servicios (temporal)
+## Prueba comparativa de Inicio (temporal)
 
-En Inicio conviven la Propuesta A (`#servicios`) y la B, "Centro de rutas" (`#servicios-propuesta-b`). La B vive en `servicios-b.css`, `servicios-b.js` y `img/servicios/*-grande.webp`, y toma sus textos de las tarjetas de la A.
+Es una sola página, `index.html`, con el mismo header, portada, secciones, contacto y footer. La dirección decide qué Servicios se muestra:
 
-- **Si queda la A:** borrar en `index.html` todo lo marcado `PRUEBA` y los archivos de la B.
-- **Si queda la B:** pasar los datos de las tarjetas de la A a `servicios-b.js`, mover `id="servicios"` a la B y recién entonces borrar la A y las etiquetas.
+| Dirección | Servicios | Archivos |
+|---|---|---|
+| `/` o `?inicio=1` | Ruta dinámica | `index.html`, `styles.css`, `script.js` |
+| `?inicio=2` | Diseño híbrido | `servicios-hibrido.css` y `.js` |
+| `?inicio=3` | Centro de rutas (guardado, fuera del selector) | `servicios-centro-rutas.css` y `.js` |
+
+`inicio.js` toma los datos de las tarjetas de `index.html`, reemplaza la sección cuando corresponde, dibuja el selector y mantiene la versión al ir y volver del cotizador.
+
+- **Si queda Inicio 1:** borrar lo marcado `PRUEBA` en `index.html` y `cotizar.html`, los archivos `inicio.*`, `servicios-*` y las fotos `*-grande.webp`.
+- **Si queda otra:** pasar antes su sección a `index.html` como definitiva.
