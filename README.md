@@ -24,7 +24,7 @@ Es una sola página, `index.html`, con el mismo header, portada, secciones, cont
 |---|---|---|
 | `/` o `?inicio=1` | Ruta dinámica | `index.html`, `styles.css`, `script.js` |
 | `?inicio=2` | Diseño híbrido | `servicios-hibrido.css` y `.js` |
-| `?inicio=3` | Centro de rutas (guardado, fuera del selector) | `servicios-centro-rutas.css` y `.js` |
+| `?inicio=3` | Centro de rutas | `servicios-centro-rutas.css` y `.js` |
 
 `inicio.js` toma los datos de las tarjetas de `index.html`, reemplaza la sección cuando corresponde, dibuja el selector y mantiene la versión al ir y volver del cotizador.
 

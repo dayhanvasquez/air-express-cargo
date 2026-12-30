@@ -1,4 +1,4 @@
-// PRUEBA: versiones de Inicio. La dirección (?inicio=1, 2) decide qué sección de Servicios se ve.
+// PRUEBA: versiones de Inicio. La dirección (?inicio=1, 2 o 3) decide qué sección de Servicios se ve.
 (() => {
   const asked = new URLSearchParams(location.search).get('inicio');
   const version = document.documentElement.dataset.inicio || asked;
@@ -17,8 +17,8 @@
   const pick = document.createElement('nav');
   pick.className = 'inicio-pick';
   pick.setAttribute('aria-label', 'Versión de Inicio');
-  pick.innerHTML = [['1', 'Ruta dinámica'], ['2', 'Diseño híbrido']]
-    .map(([n, name]) => `<a href="?inicio=${n}"${n === version ? ' aria-current="page"' : ''}>Inicio ${n} — ${name}</a>`).join('');
+  pick.innerHTML = [['1', 'Ruta dinámica'], ['2', 'Diseño híbrido'], ['3', 'Centro de rutas']]
+    .map(([n, name]) => `<a href="?inicio=${n}"${n === version ? ' aria-current="page"' : ''}>Inicio ${n}<span> — ${name}</span></a>`).join('');
   document.body.append(pick);
 
   const design = Servicios[version];

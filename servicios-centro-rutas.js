@@ -1,4 +1,4 @@
-// Inicio 3 (guardado, sin enlace en el selector): Servicios como Centro de rutas.
+// Inicio 3: Servicios como Centro de rutas.
 // inicio.js entrega el contenedor y los datos, que salen de las tarjetas de index.html.
 Servicios[3] = { clase: 'hub', montar(root, services, box0) {
   // Resumen corto de cada opción, tomado de la misma información de las tarjetas
