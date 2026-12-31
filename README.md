@@ -24,10 +24,9 @@ Es una sola página, `index.html`. La dirección decide qué indicador lleva el 
 |---|---|---|
 | `/` o `?inicio=1` | Camioncito | `styles.css`, `script.js` |
 | `?inicio=2` | Paquete con líneas de velocidad | `headers.css` y `.js` |
-| `?inicio=3` | Paquete con flecha | `headers.css` y `.js` |
-| `?inicio=4` | Paquete en perspectiva | `headers.css` y `.js` |
+| `?inicio=3` | Paquete 3D, en perspectiva | `headers.css` y `.js` |
 
-Las cuatro comparten la ruta y el movimiento de `script.js`; `headers.js` solo cambia el dibujo que la recorre. `inicio.js` dibuja el selector, mantiene la versión al ir y volver del cotizador y arma la sección Servicios oficial (`servicios-bento.*`) con los datos de `index.html`.
+Las tres comparten la ruta y el movimiento de `script.js`; `headers.js` solo cambia el dibujo que la recorre. `selector.js` y `selector.css` son el selector: una franja fija sobre el header, independiente de él, que también mantiene la versión al ir y volver del cotizador. Para comparar otras versiones se cambia la lista `VERSIONES`. Los enlaces antiguos `?inicio=4` abren Inicio 3. `inicio.js` arma la sección Servicios oficial (`servicios-bento.*`) con los datos de `index.html`.
 
 Las otras alternativas de Servicios (Reorganización, Centro de rutas) están en el historial, commit `7841437`.
 

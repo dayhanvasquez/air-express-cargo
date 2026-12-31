@@ -1,27 +1,6 @@
-// PRUEBA: selector entre versiones de Inicio (?inicio=1 a 4), que cambian solo el header (headers.js).
-// También arma la sección Servicios oficial con los datos y fotos de index.html.
+// Arma la sección Servicios oficial con los datos y fotos de index.html.
 (() => {
-  const asked = new URLSearchParams(location.search).get('inicio');
-  const version = document.documentElement.dataset.inicio || asked;
-
-  // Al ir al cotizador y volver, se mantiene la versión
-  if (/^[1-4]$/.test(asked)) {
-    document.querySelectorAll('a[href^="index.html"],a[href^="cotizar.html"]').forEach(a => {
-      const [page, hash] = a.getAttribute('href').split('#');
-      a.setAttribute('href', `${page}?inicio=${asked}${hash ? '#' + hash : ''}`);
-    });
-  }
-
   const base = document.querySelector('#servicios');
-  if (!base) return; // cotizar.html
-
-  const pick = document.createElement('nav');
-  pick.className = 'inicio-pick';
-  pick.setAttribute('aria-label', 'Versión de Inicio');
-  pick.innerHTML = [['1', 'Camioncito'], ['2', 'Paquete'], ['3', 'Paquete con flecha'], ['4', 'Paquete 3D']]
-    .map(([n, name]) => `<a href="?inicio=${n}&v=${document.documentElement.dataset.version}"${n === version ? ' aria-current="page"' : ''}><span>Inicio </span>${n}<span> — ${name}</span></a>`).join('');
-  document.body.append(pick);
-
   const services = [...base.querySelectorAll('.svc')].map(s => {
     const img = s.querySelector('.svc-photo img');
     return {

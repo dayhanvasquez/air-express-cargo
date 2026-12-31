@@ -13,10 +13,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo:wght@700&family=Instrument+Sans:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=10">
 <!-- PRUEBA: el cotizador usa el header de la versión abierta -->
-<script>document.documentElement.dataset.inicio = (location.search.match(/[?&]inicio=([1-4])(?!\d)/) || [])[1] || '1';</script>
+<script src="selector.js?v=1" data-sin-barra></script>
 <script>
 // PRUEBA: si el navegador guardó una copia antigua, la página se actualiza sola. Subir el número aquí y en version.txt en cada publicación.
-document.documentElement.dataset.version = '4';
+document.documentElement.dataset.version = '5';
 fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
   const latest = t.trim(), key = 'actualizada-' + latest + location.pathname + location.search;
   if (!/^\d+$/.test(latest) || latest === document.documentElement.dataset.version || sessionStorage.getItem(key)) return;
@@ -24,7 +24,7 @@ fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.tex
   location.reload();
 }).catch(() => {});
 </script>
-<link rel="stylesheet" href="headers.css?v=4">
+<link rel="stylesheet" href="headers.css?v=5">
 </head>
 <body>
 
@@ -115,7 +115,7 @@ fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.tex
   </div>
 </footer>
 
-<script src="inicio.js?v=7"></script><script src="headers.js?v=4"></script><!-- PRUEBA: conserva la versión de Inicio al volver -->
+<script src="headers.js?v=5"></script><!-- PRUEBA: elemento animado del menú -->
 <script src="script.js?v=12"></script>
 </body>
 </html>

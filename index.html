@@ -12,11 +12,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo:wght@700&family=Instrument+Sans:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=10">
-<!-- PRUEBA: cuatro headers (?inicio=1 a 4). Ver README -->
-<script>document.documentElement.dataset.inicio = (location.search.match(/[?&]inicio=([1-4])(?!\d)/) || [])[1] || '1';</script>
+<!-- PRUEBA: tres headers (?inicio=1 a 3). Ver README -->
+<script src="selector.js?v=1"></script>
 <script>
 // PRUEBA: si el navegador guardó una copia antigua, la página se actualiza sola. Subir el número aquí y en version.txt en cada publicación.
-document.documentElement.dataset.version = '4';
+document.documentElement.dataset.version = '5';
 fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
   const latest = t.trim(), key = 'actualizada-' + latest + location.pathname + location.search;
   if (!/^\d+$/.test(latest) || latest === document.documentElement.dataset.version || sessionStorage.getItem(key)) return;
@@ -24,8 +24,9 @@ fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.tex
   location.reload();
 }).catch(() => {});
 </script>
-<link rel="stylesheet" href="inicio.css?v=4">
-<link rel="stylesheet" href="headers.css?v=4">
+<link rel="stylesheet" href="selector.css?v=1">
+<link rel="stylesheet" href="inicio.css?v=5">
+<link rel="stylesheet" href="headers.css?v=5">
 <link rel="stylesheet" href="servicios-bento.css?v=3">
 <!-- fin PRUEBA -->
 </head>
@@ -354,8 +355,8 @@ fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.tex
 <!-- PRUEBA: antes de script.js -->
 <script>const Servicios = {};</script>
 <script src="servicios-bento.js?v=3"></script>
-<script src="inicio.js?v=7"></script>
-<script src="headers.js?v=4"></script>
+<script src="inicio.js?v=8"></script>
+<script src="headers.js?v=5"></script>
 <!-- fin PRUEBA -->
 <script src="script.js?v=12"></script>
 </body>

@@ -1,4 +1,4 @@
-/* PRUEBA: Inicio 2, 3 y 4 usan la misma ruta de Inicio 1 (styles.css) con un paquete en vez del camioncito. */
+/* PRUEBA: Inicio 2 y 3 usan la misma ruta de Inicio 1 (styles.css) con un paquete en vez del camioncito. */
 html:not([data-inicio="1"]) .van:not(.pack){visibility:hidden}
 .pack{top:-14px;margin-left:var(--mid);transform-origin:calc(var(--mid)*-1) 50%}
 .pack svg{display:block;overflow:visible}

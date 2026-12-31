@@ -1,10 +1,1 @@
-/* PRUEBA: selector entre versiones de Inicio. Va sobre la portada, bajo el menú, y se queda ahí al bajar. */
-.services{visibility:hidden} /* inicio.js la reemplaza por la oficial */
-.inicio-pick{position:absolute;z-index:5;top:104px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.28);border-radius:99px;background:rgba(10,45,82,.55);font:500 13px/20px "Instrument Sans","Inter",system-ui,sans-serif;white-space:nowrap}
-.inicio-pick a{padding:5px 14px;border-radius:99px;color:#fff;transition:background-color .24s}
-.inicio-pick a:hover{background:rgba(255,255,255,.16)}
-.inicio-pick a[aria-current]{background:#fff;color:#0A2D52}
-.inicio-pick a:focus-visible{outline:3px solid #F2AE30;outline-offset:2px}
-@media (max-width:760px){.inicio-pick{top:98px;font-size:12px}.inicio-pick a{padding:7px 10px}}
-/* En pantallas chicas solo la versión activa muestra su nombre; las otras quedan solo con el número */
-@media (max-width:800px){.inicio-pick a:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.services{visibility:hidden} /* PRUEBA: inicio.js la reemplaza por la sección Servicios oficial */

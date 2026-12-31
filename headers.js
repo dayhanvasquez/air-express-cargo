@@ -1,4 +1,4 @@
-// PRUEBA: cambia el camioncito del menú por un paquete en Inicio 2, 3 y 4. El movimiento es el mismo de script.js.
+// PRUEBA: cambia el camioncito del menú por un paquete en Inicio 2 y 3. El movimiento es el mismo de script.js.
 (() => {
   // mid: centro de la caja dentro del dibujo, para que quede justo sobre la parada
   const packs = {
@@ -10,18 +10,8 @@
       <path fill="#F2AE30" stroke="#0A2D52" stroke-width="1.5" d="M33.7 2h4.6l.7 7v6h-6V9z"/>
       <path stroke="#0A2D52" stroke-width="1.6" d="M27.5 19h3.4v3.2h-3.4zM41 22.2h3.5M41 19h3.5"/>
       <g class="van-speed pack-h" stroke="#005BAA" stroke-width="2"><path d="M10 12.5h18"/><path d="M14 16h12"/><path d="M8 21.5h12"/></g>` },
-    // De frente, entre líneas de velocidad y una flecha
-    3: { mid: 25, w: 56, art: `
-      <path class="pack-gap" fill="#fff" d="M-2 8.5h16v11H-2z"/>
-      <path fill="#fff" stroke="#0A2D52" stroke-width="2" d="M14 9v16.5h22V9l-3.2-7H17.2z"/>
-      <path stroke="#0A2D52" stroke-width="2" d="M14 9h22"/>
-      <path fill="#F2AE30" stroke="#0A2D52" stroke-width="1.5" d="M22.9 2h4.2l.7 7v6L25 13l-2.8 2V9z"/>
-      <path stroke="#0A2D52" stroke-width="1.6" d="M29.5 19h3v3h-3z"/>
-      <path class="pack-gap" fill="#fff" stroke="#fff" stroke-width="5" d="M40 11.5h5V7l8 7-8 7v-4.5h-5z"/>
-      <path class="pack-h" fill="#005BAA" stroke="#005BAA" stroke-width="1.5" d="M40 11.5h5V7l8 7-8 7v-4.5h-5z"/>
-      <g class="van-speed pack-h" stroke="#005BAA" stroke-width="2"><path d="M0 10.5h10"/><path d="M5 14h5"/><path d="M2.5 17.5h7.5"/></g>` },
     // En perspectiva, con el costado abierto hacia las líneas de velocidad
-    4: { mid: 32, w: 46, top: [-1, 1.5], art: `
+    3: { mid: 32, w: 46, top: [-1, 1.5], art: `
       <path class="pack-gap" fill="#fff" d="M2 8.5h18v11.5H2z"/>
       <path fill="#fff" d="M32 1.5 44 7v13.5L32 26.5 20 20.5V7z"/>
       <path fill="#E6EFF8" d="M32 12.5 44 7v13.5l-12 6z"/>
