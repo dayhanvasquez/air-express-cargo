@@ -4,4 +4,12 @@ html:not([data-inicio="1"]) .van:not(.pack){visibility:hidden}
 .pack svg{display:block;overflow:visible}
 .van-track.is-moving .pack .van-speed path{animation-duration:.45s}
 /* .pack-gap despeja la línea ámbar detrás del dibujo; en el menú vertical no se cruzan */
-@media (max-width:1100px){.pack{top:9px}.pack-gap{display:none}}
+.pack-v{display:none;transition:transform .24s var(--ease)}
+@media (max-width:1100px){
+  .pack{top:9px}
+  .pack-gap,.pack-h{display:none}
+  .pack-v{display:block;transform-origin:0 14px}
+  .van-track.is-reverse .pack-v{transform:scaleY(-1)} /* al subir, las líneas quedan abajo */
+  .van-track.is-moving .pack .pack-v path{animation-name:pack-v}
+}
+@keyframes pack-v{from{transform:translateY(1.5px)}to{transform:translateY(-2.5px)}}
