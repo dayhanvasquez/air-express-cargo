@@ -2,6 +2,7 @@
    servicios-bento.js calcula posiciones y tamaños; aquí solo va el aspecto. */
 .bto{padding:60px 0 32px;background:#fff;color:#26323F;font-family:"Instrument Sans","Inter",system-ui,sans-serif}
 .bto .svc-head{margin-bottom:28px}
+.bto .svc-head .bto-hint{margin-top:0;font-size:15px;line-height:25.6px;color:#6A788B}
 .bto-stage{position:relative;height:600px;overflow-anchor:none}
 
 .bto-card{position:absolute;left:0;top:0;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 0 0 1px #DCE6F1,0 6px 20px rgba(10,45,82,.10);transition:background-color .4s ease,box-shadow .3s ease}

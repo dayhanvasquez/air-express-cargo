@@ -34,9 +34,20 @@
       alt: img.alt,
     };
   });
+  // Textos propios de Inicio 1; las otras versiones usan los de index.html
+  let head = base.querySelector('.svc-head').outerHTML;
+  if (version === '1') {
+    head = `<div class="svc-head">
+      <div><span class="eyebrow">Lo que hacemos</span><h2>Nuestros servicios</h2></div>
+      <div><p>Transporte aéreo, terrestre e internacional para tu carga.</p><p class="bto-hint">Selecciona un servicio para conocer más.</p></div>
+    </div>`;
+    const terrestre = services.find(s => s.name === 'Transporte Expreso Terrestre');
+    terrestre.desc = 'Una alternativa terrestre para envíos que no requieren entrega urgente. Plazo de 4 a 5 días hábiles.';
+    terrestre.long = true;
+  }
   const section = document.createElement('section');
   section.className = design.clase;
-  section.innerHTML = `<div class="container">${base.querySelector('.svc-head').outerHTML}<div class="${{ bto: 'bto-wrap', hub: 'hub-panel' }[design.clase]}"></div></div>`;
+  section.innerHTML = `<div class="container">${head}<div class="${{ bto: 'bto-wrap', hub: 'hub-panel' }[design.clase]}"></div></div>`;
   const boxArt = base.querySelector('.svc-box svg').outerHTML;
   // La reemplaza y toma su id: "Servicios" en el menú siempre lleva a la que se ve
   base.replaceWith(section);

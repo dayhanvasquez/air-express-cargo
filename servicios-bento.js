@@ -69,8 +69,9 @@
       <div class="bto-foot"><button type="button" class="bto-reset">${icon('M4 4h7v16H4zM15 4h5v6h-5zM15 14h5v6h-5z')}Ver todos</button></div>`;
 
     const stage = root.querySelector('.bto-stage'), reset = root.querySelector('.bto-reset');
-    const cards = [...root.querySelectorAll('.bto-card')].map(el => ({
-      el, photo: el.querySelector('.bto-photo'), hit: el.querySelector('.bto-hit'),
+    const cards = [...root.querySelectorAll('.bto-card')].map((el, i) => ({
+      el, room: services[i].long ? 0.62 : 0.5, // parte de la tarjeta que puede ocupar el texto
+      photo: el.querySelector('.bto-photo'), hit: el.querySelector('.bto-hit'),
       mini: el.querySelector('.bto-mini'), full: el.querySelector('.bto-full'), now: null, speed: {}, goal: null,
     }));
     const stageH = { now: null, speed: {}, goal: null };
@@ -102,7 +103,7 @@
       const go = r.w >= 216, pad = go ? 20 : 15, tw = r.w - pad * 2 - (go ? 40 : 0);
       fit(true);
       let th = tall(card.mini, tw);
-      if (!go || th + 36 > r.h * 0.5) { fit(false); th = tall(card.mini, tw); }
+      if (!go || th + 36 > r.h * card.room) { fit(false); th = tall(card.mini, tw); }
       const ph = r.h - Math.max(th, go ? 34 : 0) - 34;
       return { ...r, pw: r.w, ph, tx: pad, ty: ph + 16, tw, go };
     };
