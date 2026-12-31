@@ -1,4 +1,4 @@
-/* Inicio 1 e Inicio 2: Servicios como tarjetas que se expanden. Todo usa el prefijo "bto-".
+/* Nuestros servicios (versión oficial): tarjetas que se expanden. Todo usa el prefijo "bto-".
    servicios-bento.js calcula posiciones y tamaños; aquí solo va el aspecto. */
 .bto{padding:60px 0 32px;background:#fff;color:#26323F;font-family:"Instrument Sans","Inter",system-ui,sans-serif}
 .bto .svc-head{margin-bottom:28px}

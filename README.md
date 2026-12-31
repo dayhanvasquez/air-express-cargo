@@ -16,17 +16,17 @@ Para cambiar el correo de destino, edita `CONTACT_EMAIL` al inicio de `script.js
 - "Consultar servicio" lleva a Contacto y sugiere un mensaje; nunca reemplaza lo que el cliente ya escribió sin preguntarle, ni envía nada solo.
 - Fotos provisorias en `img/servicios/` (960×480, WebP). Para usar fotos propias, reemplazar el archivo con el mismo nombre. Origen: Pexels 9749472 (retocada), 1098745, 8994766 y 18459049.
 
-## Prueba comparativa de Inicio (temporal)
+## Prueba comparativa de headers (temporal)
 
-Es una sola página, `index.html`, con el mismo header, portada, secciones, contacto y footer. La dirección decide qué Servicios se muestra:
+Es una sola página, `index.html`. La dirección decide qué indicador lleva el menú; todo lo demás es igual:
 
-| Dirección | Servicios | Archivos |
+| Dirección | Header | Archivos |
 |---|---|---|
-| `/` o `?inicio=1` | Tarjetas que se expanden en su lugar | `servicios-bento.css` y `.js` |
-| `?inicio=2` | Las mismas tarjetas, que se reorganizan | `servicios-bento.css` y `.js` |
-| `?inicio=3` | Centro de rutas | `servicios-centro-rutas.css` y `.js` |
-| `?inicio=4` | Ruta dinámica (guardada, fuera del selector) | `index.html`, `styles.css`, `script.js` |
+| `/` o `?inicio=1` | Camioncito | `styles.css`, `script.js` |
+| `?inicio=2` | Contenedor aéreo | `headers.css` y `.js` |
+| `?inicio=3` | En vuelo | `headers.css` y `.js` |
+| `?inicio=4` | Cápsula | `headers.css` y `.js` |
 
-`inicio.js` toma los datos de las tarjetas de `index.html`, reemplaza la sección cuando corresponde, dibuja el selector y mantiene la versión al ir y volver del cotizador.
+`script.js` detecta la sección visible y avisa con el evento `stop`; `headers.js` mueve el indicador. `inicio.js` dibuja el selector, mantiene la versión al ir y volver del cotizador y arma la sección Servicios oficial (`servicios-bento.*`) con los datos de `index.html`.
 
-Las tarjetas de `index.html` son la fuente de los datos de todas las versiones. Al elegir una, pasar su sección a `index.html` como definitiva y borrar lo marcado `PRUEBA`, `inicio.*` y los archivos de las otras.
+Las otras alternativas de Servicios (Reorganización, Centro de rutas) están en el historial, commit `7841437`.

@@ -1,4 +1,4 @@
-// Inicio 1 e Inicio 2: el mismo diseño, con dos formas de expandir las tarjetas.
+// Nuestros servicios (versión oficial): cada tarjeta crece en su sector y las demás ceden espacio.
 // inicio.js entrega el contenedor y los datos, que salen de las tarjetas de index.html.
 (() => {
   const PRIME = 0, OVER = 1, TERR = 2, INTL = 3, GAP = 24;
@@ -17,7 +17,7 @@
     return panels(W, H, left, (H - GAP) * 0.45, (W - left - GAP * 2) / 2);
   };
 
-  // Inicio 1: se mueven los límites entre paneles; nadie cambia de sector
+  // Se mueven los límites entre paneles; nadie cambia de sector
   const enSuLugar = (W, H, active) => {
     const small = clamp(W * 0.255, 216, 290);
     if (active === PRIME) {
@@ -30,24 +30,7 @@
     return panels(W, H, small, H * 0.22, active === TERR ? right - GAP - mate : mate);
   };
 
-  // Inicio 2: la elegida ocupa una franja grande y las otras tres se reordenan a su alrededor
-  const reordena = (W, H, active) => {
-    const r = [];
-    if (active === PRIME || active === OVER) {
-      const side = clamp(W * 0.36, 330, 412), big = W - side - GAP, h = (H - GAP * 2) / 3;
-      r[active] = box(active === PRIME ? 0 : side + GAP, 0, big, H);
-      const others = active === PRIME ? [OVER, TERR, INTL] : [PRIME, TERR, INTL];
-      others.forEach((c, i) => { r[c] = box(active === PRIME ? big + GAP : 0, i * (h + GAP), side, h); });
-      return r;
-    }
-    const big = H * 0.62, h = H - big - GAP, w = (W - GAP * 2) / 3;
-    r[active] = box(0, active === INTL ? 0 : h + GAP, W, big);
-    const others = active === INTL ? [PRIME, TERR, OVER] : [PRIME, OVER, INTL];
-    others.forEach((c, i) => { r[c] = box(i * (w + GAP), active === INTL ? big + GAP : 0, w, h); });
-    return r;
-  };
-
-  const montar = distribute => (root, services) => {
+  Servicios.montar = (root, services) => {
     const large = src => src.replace('.webp', '-grande.webp');
     const icon = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
     root.innerHTML = `
@@ -124,7 +107,7 @@
         return { goals, H: y - 14 };
       }
       const H = 600;
-      const rects = active === null ? initial(W, H) : distribute(W, H, active);
+      const rects = active === null ? initial(W, H) : enSuLugar(W, H, active);
       return { H, goals: cards.map((c, i) => {
         const r = rects[i], hero = i === heroAt, row = r.w / r.h > (hero ? 1.75 : 1.25);
         return { ...inside(c, r, hero, row), hero, row };
@@ -231,7 +214,4 @@
     update(false);
     if (document.fonts) document.fonts.ready.then(() => { if (!frame) update(false); });
   };
-
-  Servicios[1] = { clase: 'bto', montar: montar(enSuLugar) };
-  Servicios[2] = { clase: 'bto', montar: montar(reordena) };
 })();

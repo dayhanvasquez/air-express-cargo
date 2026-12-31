@@ -8,6 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo:wght@700&family=Instrument+Sans:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=10">
+<!-- PRUEBA: el cotizador usa el header de la versión abierta -->
+<script>document.documentElement.dataset.inicio = (location.search.match(/[?&]inicio=([1-4])(?!\d)/) || [])[1] || '1';</script>
+<link rel="stylesheet" href="headers.css?v=1">
 </head>
 <body>
 
@@ -98,7 +101,7 @@
   </div>
 </footer>
 
-<script src="inicio.js?v=4"></script><!-- PRUEBA: conserva la versión de Inicio al volver -->
-<script src="script.js?v=10"></script>
+<script src="inicio.js?v=5"></script><script src="headers.js?v=1"></script><!-- PRUEBA: conserva la versión de Inicio al volver -->
+<script src="script.js?v=11"></script>
 </body>
 </html>

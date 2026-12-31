@@ -68,6 +68,7 @@ function goToStop(i) {
   vanTrack.classList.add('is-moving');
   route.style.setProperty('--stop', i);
   currentStop = i;
+  route.dispatchEvent(new CustomEvent('stop', { detail: i })); // PRUEBA: headers.js
   clearTimeout(vanTimer);
   vanTimer = setTimeout(() => vanTrack.classList.remove('is-moving', 'is-reverse'), 900);
 }
