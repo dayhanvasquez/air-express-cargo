@@ -1,59 +1,7 @@
-/* PRUEBA: headers de Inicio 2, 3 y 4. El de Inicio 1 (camioncito) está en styles.css.
-   headers.js mueve el indicador; aquí va el aspecto. */
-html[data-inicio="2"] .van-track,html[data-inicio="3"] .van-track,html[data-inicio="4"] .van-track{display:none}
-.hdr{position:absolute;inset:0;pointer-events:none}
-.hdr-mark,.pill,.pill-dot{z-index:3}
-.hdr-mark{position:absolute;left:0;top:0}
-.hdr-mark svg{display:block;overflow:visible}
-
-/* ---------- Inicio 2: contenedor aéreo ---------- */
-html[data-inicio="2"] .route::before{background:#C9D9EA}
-html[data-inicio="2"] .hdr-done{position:absolute;z-index:1;border-radius:2px;background:#F2AE30;left:calc(100%/12);top:var(--line-y);width:calc(100%*5/6);height:2px;margin-top:-1px;transform-origin:0 0;transform:scaleX(var(--done,0));transition:top .24s var(--ease)}
-html[data-inicio="2"] .nav-link::after{width:10px;height:10px;margin:-5px 0 0 -5px;border-color:#9DB6D0}
-html[data-inicio="2"] .nav-link.is-past::after{border-color:#F2AE30;background:#F2AE30}
-html[data-inicio="2"] .hdr-mark{margin:-13px 0 0 -19px;transition:top .24s var(--ease)}
-
-/* ---------- Inicio 3: en vuelo ---------- */
-.air-path{position:absolute;left:0;top:0;overflow:visible;fill:none;stroke-linecap:round}
-.air-path .air-base{stroke:#A9C3DD;stroke-width:1.5;stroke-dasharray:.1 5}
-.air-path .air-trail{stroke:#F2AE30;stroke-width:2;opacity:0;transition:opacity .5s ease}
-.air-path .air-trail.is-on{opacity:1;transition-duration:.1s}
-html[data-inicio="3"] .route::before{display:none}
-html[data-inicio="3"] .nav-link::after{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border:0;background:#005BAA}
-html[data-inicio="3"] .hdr-mark{margin:-11px 0 0 -13px}
-
-/* ---------- Inicio 4: cápsula ---------- */
-html[data-inicio="4"] .route::before{background:#DCE6F1}
-@media (min-width:1101px){html[data-inicio="4"] .route::before{left:8px;right:8px}}
-html[data-inicio="4"] .nav-link.active{font-weight:500}
-html[data-inicio="4"] .nav-link::after{display:none}
-.pill{position:absolute;left:0;top:0;overflow:hidden;background:#0A2D52;transform-origin:0 50%}
-.pill::after{content:"";position:absolute;background:#F2AE30}
-.pill-labels{position:absolute;left:0;top:0;display:grid;color:#fff;transform-origin:0 50%}
-.pill-dot{position:absolute;left:0;top:0;background:#F2AE30;border-radius:2px}
-
-@media (min-width:1101px){
-  html[data-inicio="3"] .route{height:54px;--line-y:20px}
-  html[data-inicio="3"] .nav-link{padding-top:32px}
-  html[data-inicio="4"] .route{height:50px;--line-y:46px}
-  html[data-inicio="4"] .nav-link{padding-top:7px}
-  .pill{top:2px;height:31px;border-radius:7px}
-  .pill::after{left:0;top:0;bottom:0;width:4px}
-  .pill-labels{height:31px;grid-template-columns:repeat(6,1fr);text-align:center;font-size:15px;font-weight:500;line-height:20px;padding-top:5px;box-sizing:border-box}
-  .pill-dot{top:45px;height:2px}
-}
-@media (max-width:1100px){
-  html[data-inicio="2"] .hdr-done{left:33px;top:23px;width:2px;height:calc(100% - 46px);margin:0 0 0 -1px;transform:scaleY(var(--done,0))}
-  html[data-inicio="2"] .nav-link{padding-left:66px}
-  html[data-inicio="3"] .nav-link{padding-left:58px}
-  html[data-inicio="3"] .nav-link::after{left:33px}
-  html[data-inicio="4"] .route::before{left:7px}
-  html[data-inicio="4"] .nav-link,.pill-labels b{padding-left:36px}
-  html[data-inicio="4"] .nav-link.active{background:none}
-  .pill{left:18px;right:0;border-radius:10px}
-  .pill::after{left:0;top:0;bottom:0;width:4px}
-  .pill-labels{grid-auto-rows:46px;font-size:16px;line-height:46px}
-  .pill-labels b{margin-left:-18px}
-  .pill-dot{left:6px;width:2px}
-}
-.pill-labels b{font-weight:500;white-space:nowrap}
+/* PRUEBA: Inicio 2, 3 y 4 usan la misma ruta de Inicio 1 (styles.css) con un paquete en vez del camioncito. */
+html:not([data-inicio="1"]) .van:not(.pack){visibility:hidden}
+.pack{top:-14px;margin-left:var(--mid);transform-origin:calc(var(--mid)*-1) 50%}
+.pack svg{display:block;overflow:visible}
+.van-track.is-moving .pack .van-speed path{animation-duration:.45s}
+/* .pack-gap despeja la línea ámbar detrás del dibujo; en el menú vertical no se cruzan */
+@media (max-width:1100px){.pack{top:9px}.pack-gap{display:none}}

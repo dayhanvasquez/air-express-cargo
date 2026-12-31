@@ -1,161 +1,38 @@
-// PRUEBA: indicadores del menú en Inicio 2, 3 y 4. script.js avisa cada cambio de sección con el evento "stop".
+// PRUEBA: cambia el camioncito del menú por un paquete en Inicio 2, 3 y 4. El movimiento es el mismo de script.js.
 (() => {
-  const version = document.documentElement.dataset.inicio;
-  if (!['2', '3', '4'].includes(version)) return; // Inicio 1: camioncito
-
-  const route = document.querySelector('.route');
-  const links = [...route.querySelectorAll('.nav-link')];
-  const small = matchMedia('(max-width:1100px)'); // menú vertical
-  const calm = matchMedia('(prefers-reduced-motion:reduce)');
-  const layer = document.createElement('div');
-  layer.className = 'hdr';
-  layer.setAttribute('aria-hidden', 'true');
-
-  // Arranca, avanza y frena justo en la parada; si cambia el destino, conserva la velocidad
-  const spring = (stiff, x = 0) => ({ x, v: 0, to: x, stiff });
-  const run = (s, dt) => {
-    const damp = 2 * Math.sqrt(s.stiff);
-    for (let t = 0; t < dt; t += 0.004) {
-      s.v += ((s.to - s.x) * s.stiff - s.v * damp) * 0.004;
-      s.x += s.v * 0.004;
-    }
-    if (Math.abs(s.to - s.x) < 0.002 && Math.abs(s.v) < 0.01) { s.x = s.to; s.v = 0; return true; }
-    return false;
+  // mid: centro de la caja dentro del dibujo, para que quede justo sobre la parada
+  const packs = {
+    // De frente, con líneas de velocidad que entran en la caja
+    2: { mid: 36, w: 50, art: `
+      <path class="pack-gap" fill="#fff" d="M6 9.5h18v9H6z"/>
+      <path fill="#fff" stroke="#0A2D52" stroke-width="2" d="M24 9v16.5h24V9l-3.5-7h-17z"/>
+      <path stroke="#0A2D52" stroke-width="2" d="M24 9h24"/>
+      <path fill="#F2AE30" stroke="#0A2D52" stroke-width="1.5" d="M33.7 2h4.6l.7 7v6h-6V9z"/>
+      <path stroke="#0A2D52" stroke-width="1.6" d="M27.5 19h3.4v3.2h-3.4zM41 22.2h3.5M41 19h3.5"/>
+      <g class="van-speed" stroke="#005BAA" stroke-width="2"><path d="M10 12.5h18"/><path d="M14 16h12"/><path d="M8 21.5h12"/></g>` },
+    // De frente, entre líneas de velocidad y una flecha
+    3: { mid: 25, w: 56, art: `
+      <path class="pack-gap" fill="#fff" d="M-2 8.5h16v11H-2z"/>
+      <path fill="#fff" stroke="#0A2D52" stroke-width="2" d="M14 9v16.5h22V9l-3.2-7H17.2z"/>
+      <path stroke="#0A2D52" stroke-width="2" d="M14 9h22"/>
+      <path fill="#F2AE30" stroke="#0A2D52" stroke-width="1.5" d="M22.9 2h4.2l.7 7v6L25 13l-2.8 2V9z"/>
+      <path stroke="#0A2D52" stroke-width="1.6" d="M29.5 19h3v3h-3z"/>
+      <path class="pack-gap" fill="#fff" stroke="#fff" stroke-width="5" d="M40 11.5h5V7l8 7-8 7v-4.5h-5z"/>
+      <path fill="#005BAA" stroke="#005BAA" stroke-width="1.5" d="M40 11.5h5V7l8 7-8 7v-4.5h-5z"/>
+      <g class="van-speed" stroke="#005BAA" stroke-width="2"><path d="M0 10.5h10"/><path d="M5 14h5"/><path d="M2.5 17.5h7.5"/></g>` },
+    // En perspectiva, con el costado abierto hacia las líneas de velocidad
+    4: { mid: 32, w: 46, art: `
+      <path class="pack-gap" fill="#fff" d="M2 8.5h18v11.5H2z"/>
+      <path fill="#fff" d="M32 1.5 44 7v13.5L32 26.5 20 20.5V7z"/>
+      <path fill="#E6EFF8" d="M32 12.5 44 7v13.5l-12 6z"/>
+      <path fill="#F2AE30" d="m24.3 5 12 5.5v5.2l3.4-1.6V8.9L27.7 3.4z"/>
+      <path stroke="#0A2D52" stroke-width="2" d="M20 9V7l12-5.5L44 7v13.5l-12 6-12-6v-1M20 7l12 5.5L44 7M32 12.5v14"/>
+      <g class="van-speed" stroke="#005BAA" stroke-width="2"><path d="M8 10.5h14"/><path d="M4 14.3h16"/><path d="M9 18h13"/></g>` },
   };
-  // Centro de una parada (admite decimales) a lo largo del menú
-  const along = p => small.matches ? (p + 0.5) * 46 : (p + 0.5) * route.clientWidth / 6;
-
-  const designs = {
-    // Contenedor aéreo (ULD) sobre una línea que se va completando
-    2() {
-      layer.innerHTML = `<span class="hdr-mark"><svg width="38" height="26" viewBox="0 0 38 26" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path fill="#fff" stroke="#fff" stroke-width="6" d="M3 3h32v13l-7 7H3z"/>
-        <path fill="#E6EFF8" stroke="#0A2D52" stroke-width="2" d="M3 3h32v13l-7 7H3z"/>
-        <path stroke="#0A2D52" stroke-width="1.5" d="M3 8h32M13.7 8v15M24.3 8v15"/>
-        <path stroke="#F2AE30" stroke-width="2.4" d="M17 12.5h4"/></svg></span>`;
-      const done = document.createElement('span');
-      done.className = 'hdr-done';
-      route.append(done);
-      const mark = layer.firstChild, pos = spring(48);
-      return {
-        go(i) { pos.to = i; },
-        springs: [pos],
-        paint() {
-          mark.style.top = small.matches ? '0' : 'var(--line-y)';
-          mark.style.transform = small.matches ? `translate(33px,${along(pos.x)}px)` : `translateX(${along(pos.x)}px)`;
-          route.style.setProperty('--done', pos.x / 5);
-          links.forEach((a, n) => a.classList.toggle('is-past', n < pos.x - 0.1));
-        },
-      };
-    },
-    // Pallet aéreo con malla que vuela en arco de una parada a otra
-    3() {
-      layer.innerHTML = `<svg class="air-path" width="1" height="1"><path class="air-base"/><path class="air-trail"/></svg>
-        <span class="hdr-mark"><svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke-linejoin="round" stroke-linecap="round">
-        <path fill="#fff" stroke="#fff" stroke-width="5" d="M7 2h12l4 5v11H3V7z"/>
-        <path fill="#0A2D52" stroke="#0A2D52" stroke-width="1.6" d="M7 2h12l4 5v8H3V7z"/>
-        <path stroke="#fff" stroke-width=".9" opacity=".8" d="M3.5 9.5 10 2.5M4 15 16 2.5M10 15 21 4.5M16 15l6.5-6.5M22.5 9.5 16 2.5M22 15 10 2.5M16 15 5 4.5M10 15 3.5 8.5"/>
-        <path stroke="#F2AE30" stroke-width="2.4" d="M2 18h22"/></svg></span>`;
-      const [base, trail] = layer.querySelectorAll('path'), mark = layer.querySelector('.hdr-mark');
-      const pos = spring(34);
-      const trip = { from: 0, lift: 0, high: 0 };
-      const LINE = 20;
-      const lift = p => {
-        const d = pos.to - trip.from;
-        if (!d) return 0;
-        const t = Math.max(0, Math.min(1, (p - trip.from) / d));
-        return trip.lift * (1 - t) + trip.high * 4 * t * (1 - t);
-      };
-      const at = (p, h) => small.matches ? [33 - h * 1.5, along(p)] : [along(p), LINE - h];
-      return {
-        go(i) {
-          trip.lift = lift(pos.x);
-          trip.from = pos.x;
-          pos.to = i;
-          trip.high = Math.abs(i - pos.x) > 1.2 ? 12 : 9;
-        },
-        springs: [pos],
-        paint(still) {
-          let d = '';
-          for (let i = 0; i < 5; i++) {
-            const [x0, y0] = at(i, 0), [cx, cy] = at(i + 0.5, 18), [x1, y1] = at(i + 1, 0);
-            d += `M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}`;
-          }
-          base.setAttribute('d', d);
-          const [x, y] = at(pos.x, lift(pos.x));
-          if (!still) {
-            const pts = [];
-            for (let k = 0; k <= 24; k++) { const p = trip.from + (pos.x - trip.from) * k / 24; pts.push(at(p, lift(p)).join(' ')); }
-            trail.setAttribute('d', 'M' + pts.join('L'));
-          }
-          trail.classList.toggle('is-on', !still && Math.abs(pos.to - pos.x) > 0.06);
-          const near = lift(pos.x + 0.02) - lift(pos.x - 0.02);
-          const tilt = small.matches ? 0 : Math.max(-6, Math.min(6, -near * 9)) * Math.min(1, Math.abs(pos.v)); // nivelado al detenerse
-          mark.style.transform = `translate(${x}px,${y}px) rotate(${tilt}deg)`;
-        },
-      };
-    },
-    // Cápsula inclinada como una cola de avión: el frente avanza y la parte de atrás lo alcanza
-    4() {
-      layer.innerHTML = `<span class="pill"><span class="pill-labels">${links.map(a => `<b>${a.textContent}</b>`).join('')}</span></span><span class="pill-dot"></span>`;
-      const pill = layer.querySelector('.pill'), labels = layer.querySelector('.pill-labels'), dot = layer.querySelector('.pill-dot');
-      const a = spring(60), b = spring(60);
-      let stop = 0;
-      const edges = i => {
-        if (small.matches) return [i * 46 + 2, i * 46 + 44];
-        const r = document.createRange();
-        r.selectNodeContents(links[i]);
-        const half = r.getBoundingClientRect().width / 2 + 15;
-        return [along(i) - half, along(i) + half];
-      };
-      return {
-        go(i) {
-          const ahead = i >= stop;
-          stop = i;
-          [a.to, b.to] = edges(i);
-          a.stiff = ahead ? 42 : 95;
-          b.stiff = ahead ? 95 : 42;
-        },
-        springs: [a, b],
-        resize() { [a.to, b.to] = edges(stop); },
-        paint() {
-          const size = b.x - a.x;
-          if (small.matches) {
-            Object.assign(pill.style, { width: '', height: size + 'px', transform: `translateY(${a.x}px)` });
-            Object.assign(labels.style, { width: '', transform: `translateY(${-a.x}px)` });
-            Object.assign(dot.style, { width: '', height: size + 'px', transform: `translateY(${a.x}px)` });
-          } else {
-            Object.assign(pill.style, { width: size + 'px', height: '', transform: `translateX(${a.x}px) skewX(-14deg)` });
-            Object.assign(labels.style, { width: route.clientWidth + 'px', transform: `skewX(14deg) translateX(${-a.x}px)` });
-            Object.assign(dot.style, { width: size - 16 + 'px', height: '', transform: `translateX(${a.x + 8}px)` });
-          }
-        },
-      };
-    },
-  };
-
-  const design = designs[version]();
-  route.append(layer);
-  let frame = 0, last = 0;
-  const settle = () => {
-    if (design.resize) design.resize();
-    design.springs.forEach(s => { s.x = s.to; s.v = 0; });
-    design.paint(true);
-  };
-  const step = t => {
-    const dt = Math.min(0.1, (t - last) / 1000);
-    last = t;
-    const still = design.springs.map(s => run(s, dt)).every(Boolean);
-    design.paint(still);
-    frame = still ? 0 : requestAnimationFrame(step);
-  };
-  route.addEventListener('stop', e => {
-    design.go(e.detail);
-    if (calm.matches) return settle();
-    if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
-  });
-  new ResizeObserver(() => { if (!frame) settle(); }).observe(route);
-  small.addEventListener('change', settle);
-  settle();
-  if (document.fonts) document.fonts.ready.then(() => { if (!frame) settle(); });
+  const pack = packs[document.documentElement.dataset.inicio];
+  if (!pack) return; // Inicio 1: camioncito
+  const van = document.querySelector('.van');
+  van.classList.add('pack');
+  van.style.setProperty('--mid', -pack.mid + 'px');
+  van.innerHTML = `<svg width="${pack.w}" height="28" viewBox="0 0 ${pack.w} 28" fill="none" stroke-linecap="round" stroke-linejoin="round">${pack.art}</svg>`;
 })();

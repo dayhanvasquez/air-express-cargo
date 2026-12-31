@@ -18,7 +18,7 @@
   const pick = document.createElement('nav');
   pick.className = 'inicio-pick';
   pick.setAttribute('aria-label', 'Versión de Inicio');
-  pick.innerHTML = [['1', 'Camioncito'], ['2', 'Contenedor aéreo'], ['3', 'En vuelo'], ['4', 'Cápsula']]
+  pick.innerHTML = [['1', 'Camioncito'], ['2', 'Paquete'], ['3', 'Paquete con flecha'], ['4', 'Paquete 3D']]
     .map(([n, name]) => `<a href="?inicio=${n}"${n === version ? ' aria-current="page"' : ''}><span>Inicio </span>${n}<span> — ${name}</span></a>`).join('');
   document.body.append(pick);
 

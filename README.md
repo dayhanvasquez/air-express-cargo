@@ -23,10 +23,10 @@ Es una sola página, `index.html`. La dirección decide qué indicador lleva el 
 | Dirección | Header | Archivos |
 |---|---|---|
 | `/` o `?inicio=1` | Camioncito | `styles.css`, `script.js` |
-| `?inicio=2` | Contenedor aéreo | `headers.css` y `.js` |
-| `?inicio=3` | En vuelo | `headers.css` y `.js` |
-| `?inicio=4` | Cápsula | `headers.css` y `.js` |
+| `?inicio=2` | Paquete con líneas de velocidad | `headers.css` y `.js` |
+| `?inicio=3` | Paquete con flecha | `headers.css` y `.js` |
+| `?inicio=4` | Paquete en perspectiva | `headers.css` y `.js` |
 
-`script.js` detecta la sección visible y avisa con el evento `stop`; `headers.js` mueve el indicador. `inicio.js` dibuja el selector, mantiene la versión al ir y volver del cotizador y arma la sección Servicios oficial (`servicios-bento.*`) con los datos de `index.html`.
+Las cuatro comparten la ruta y el movimiento de `script.js`; `headers.js` solo cambia el dibujo que la recorre. `inicio.js` dibuja el selector, mantiene la versión al ir y volver del cotizador y arma la sección Servicios oficial (`servicios-bento.*`) con los datos de `index.html`.
 
 Las otras alternativas de Servicios (Reorganización, Centro de rutas) están en el historial, commit `7841437`.
