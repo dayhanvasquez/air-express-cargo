@@ -16,7 +16,7 @@
 <script src="selector.js?v=2" data-sin-barra></script>
 <script>
 // PRUEBA: si el navegador guardó una copia antigua, la página se actualiza sola. Subir el número aquí y en version.txt en cada publicación.
-document.documentElement.dataset.version = '6';
+document.documentElement.dataset.version = '7';
 fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
   const latest = t.trim(), key = 'actualizada-' + latest + location.pathname + location.search;
   if (!/^\d+$/.test(latest) || latest === document.documentElement.dataset.version || sessionStorage.getItem(key)) return;
@@ -25,7 +25,7 @@ fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.tex
 }).catch(() => {});
 </script>
 <link rel="stylesheet" href="headers.css?v=5">
-<link rel="stylesheet" href="nosotros.css?v=1">
+<link rel="stylesheet" href="nosotros.css?v=2">
 </head>
 <body class="pag">
 
@@ -109,8 +109,8 @@ fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.tex
 
 <section id="mision-vision">
   <div class="container mv">
-    <div class="hueco"><h2>Misión</h2><p>Aquí irá el texto oficial de la misión de la empresa.</p><span class="pend">Pendiente de validación</span></div>
-    <div class="hueco"><h2>Visión</h2><p>Aquí irá el texto oficial de la visión de la empresa.</p><span class="pend">Pendiente de validación</span></div>
+    <div><h2>Misión</h2><p class="nos-text">Simplificar la vida de nuestros clientes entregando un servicio personalizado de transporte y logística de carga de alta calidad y sustentabilidad ambiental para cada sector del mercado. Todo esto se hace posible con el trabajo integrado de nuestro equipo humano, uso de tecnologías, metodologías y sistematización de nuestros procesos, para contribuir al permanente crecimiento y satisfacción de nuestros clientes.</p></div>
+    <div><h2>Visión</h2><p class="nos-text">Ser la primera elección, por excelencia, de nuestros clientes en la prestación de servicios de transporte y logística.</p></div>
   </div>
 </section>
 

@@ -16,7 +16,7 @@
 <script src="selector.js?v=2"></script>
 <script>
 // PRUEBA: si el navegador guardó una copia antigua, la página se actualiza sola. Subir el número aquí y en version.txt en cada publicación.
-document.documentElement.dataset.version = '6';
+document.documentElement.dataset.version = '7';
 fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
   const latest = t.trim(), key = 'actualizada-' + latest + location.pathname + location.search;
   if (!/^\d+$/.test(latest) || latest === document.documentElement.dataset.version || sessionStorage.getItem(key)) return;
@@ -29,7 +29,7 @@ fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.tex
 <link rel="stylesheet" href="headers.css?v=5">
 <link rel="stylesheet" href="servicios-bento.css?v=3">
 <!-- fin PRUEBA -->
-<link rel="stylesheet" href="nosotros.css?v=1">
+<link rel="stylesheet" href="nosotros.css?v=2">
 </head>
 <body>
 
