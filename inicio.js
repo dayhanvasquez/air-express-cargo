@@ -19,7 +19,7 @@
   pick.className = 'inicio-pick';
   pick.setAttribute('aria-label', 'Versión de Inicio');
   pick.innerHTML = [['1', 'Camioncito'], ['2', 'Paquete'], ['3', 'Paquete con flecha'], ['4', 'Paquete 3D']]
-    .map(([n, name]) => `<a href="?inicio=${n}"${n === version ? ' aria-current="page"' : ''}><span>Inicio </span>${n}<span> — ${name}</span></a>`).join('');
+    .map(([n, name]) => `<a href="?inicio=${n}&v=${document.documentElement.dataset.version}"${n === version ? ' aria-current="page"' : ''}><span>Inicio </span>${n}<span> — ${name}</span></a>`).join('');
   document.body.append(pick);
 
   const services = [...base.querySelectorAll('.svc')].map(s => {

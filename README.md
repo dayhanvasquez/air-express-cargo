@@ -30,3 +30,5 @@ Es una sola página, `index.html`. La dirección decide qué indicador lleva el 
 Las cuatro comparten la ruta y el movimiento de `script.js`; `headers.js` solo cambia el dibujo que la recorre. `inicio.js` dibuja el selector, mantiene la versión al ir y volver del cotizador y arma la sección Servicios oficial (`servicios-bento.*`) con los datos de `index.html`.
 
 Las otras alternativas de Servicios (Reorganización, Centro de rutas) están en el historial, commit `7841437`.
+
+El navegador guarda cada página hasta 10 minutos. Para que nadie vea una copia antigua, **en cada publicación** hay que subir el número de `version.txt` y el de `dataset.version` en `index.html` y `cotizar.html` (los tres iguales): la página lo compara al abrir y se recarga una vez si cambió.
