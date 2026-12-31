@@ -51,7 +51,7 @@ document.addEventListener('keydown', e => {
   if (!clientPop.hidden) { toggleClientPop(false); clientBtns.find(b => b.offsetParent)?.focus(); }
 });
 
-// Furgón: --stop es la parada (0 a 5); el CSS anima el recorrido en 900 ms
+// Furgón: --stop es la parada (0 a 4); el CSS anima el recorrido en 900 ms
 const navLinks = $$('.nav-link');
 const route = $('.route');
 const vanTrack = $('.van-track');
@@ -75,7 +75,7 @@ function goToStop(i) {
 // Sección visible -> parada. Solo en la portada: el cotizador no es una parada de la ruta.
 if ($('#rastrear')) {
   const stops = navLinks
-    .map((a, i) => ({ i, el: document.getElementById(a.hash.slice(1) || 'rastrear') }))
+    .map((a, i) => ({ i, el: document.getElementById(a.dataset.section || a.hash.slice(1) || 'rastrear') }))
     .filter(s => s.el)
     .sort((a, b) => a.el.offsetTop - b.el.offsetTop); // orden real en la página
   const visibleStop = () => {
@@ -92,7 +92,9 @@ if ($('#rastrear')) {
   // Al elegir un destino, el furgón va directo, sin detenerse en las secciones intermedias
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
-    const stop = a && stops.find(s => s.el.id === (a.hash.slice(1) || 'rastrear'));
+    // Contacto y Cobertura no tienen parada propia: el furgón va a la anterior
+    const target = a && document.getElementById(a.hash.slice(1) || 'rastrear');
+    const stop = target && stops.filter(s => s.el.offsetTop <= target.offsetTop).pop();
     if (!stop) return;
     traveling = true;
     clearTimeout(spyTimer); candidate = null;
@@ -356,7 +358,7 @@ if (consultTag) {
   const fill = text => { msg.value = suggested = text; };
   $$('[data-consult]').forEach(a => a.addEventListener('click', e => {
     const name = a.dataset.consult;
-    pending = `Hola, quisiera recibir más información sobre el servicio ${name} de Air Express Cargo. Me gustaría conocer las condiciones y disponibilidad del servicio.`;
+    pending = a.dataset.consultMsg || `Hola, quisiera recibir más información sobre el servicio ${name} de Air Express Cargo. Me gustaría conocer las condiciones y disponibilidad del servicio.`;
     setService(name);
     const own = msg.value.trim() && msg.value !== suggested;
     if (!own) fill(pending);

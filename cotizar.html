@@ -11,12 +11,12 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo:wght@700&family=Instrument+Sans:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 <!-- PRUEBA: el cotizador usa el header de la versión abierta -->
-<script src="selector.js?v=1" data-sin-barra></script>
+<script src="selector.js?v=2" data-sin-barra></script>
 <script>
 // PRUEBA: si el navegador guardó una copia antigua, la página se actualiza sola. Subir el número aquí y en version.txt en cada publicación.
-document.documentElement.dataset.version = '5';
+document.documentElement.dataset.version = '6';
 fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
   const latest = t.trim(), key = 'actualizada-' + latest + location.pathname + location.search;
   if (!/^\d+$/.test(latest) || latest === document.documentElement.dataset.version || sessionStorage.getItem(key)) return;
@@ -36,11 +36,10 @@ fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.tex
     <nav class="nav" id="nav" aria-label="Menú principal">
       <div class="route">
         <a href="index.html" class="nav-link is-here">Inicio</a>
-        <a href="index.html#nosotros" class="nav-link">Nosotros</a>
         <a href="index.html#servicios" class="nav-link">Servicios</a>
-        <a href="index.html#por-que" class="nav-link">Cobertura</a>
+        <a href="nosotros.html" class="nav-link">Nosotros</a>
+        <a href="index.html#sucursales" class="nav-link">Sucursales</a>
         <a href="index.html#como-funciona" class="nav-link">Ayuda</a>
-        <a href="index.html#contacto" class="nav-link">Contacto</a>
         <span class="van-track" aria-hidden="true">
           <span class="van">
             <svg viewBox="0 0 52 24" width="46" height="21">
@@ -116,6 +115,6 @@ fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.tex
 </footer>
 
 <script src="headers.js?v=5"></script><!-- PRUEBA: elemento animado del menú -->
-<script src="script.js?v=12"></script>
+<script src="script.js?v=13"></script>
 </body>
 </html>

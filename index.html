@@ -11,12 +11,12 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo:wght@700&family=Instrument+Sans:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 <!-- PRUEBA: tres headers (?inicio=1 a 3). Ver README -->
-<script src="selector.js?v=1"></script>
+<script src="selector.js?v=2"></script>
 <script>
 // PRUEBA: si el navegador guardó una copia antigua, la página se actualiza sola. Subir el número aquí y en version.txt en cada publicación.
-document.documentElement.dataset.version = '5';
+document.documentElement.dataset.version = '6';
 fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
   const latest = t.trim(), key = 'actualizada-' + latest + location.pathname + location.search;
   if (!/^\d+$/.test(latest) || latest === document.documentElement.dataset.version || sessionStorage.getItem(key)) return;
@@ -29,6 +29,7 @@ fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.tex
 <link rel="stylesheet" href="headers.css?v=5">
 <link rel="stylesheet" href="servicios-bento.css?v=3">
 <!-- fin PRUEBA -->
+<link rel="stylesheet" href="nosotros.css?v=1">
 </head>
 <body>
 
@@ -40,11 +41,10 @@ fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.tex
     <nav class="nav" id="nav" aria-label="Menú principal">
       <div class="route">
         <a href="#" class="nav-link is-here">Inicio</a>
-        <a href="#nosotros" class="nav-link">Nosotros</a>
         <a href="#servicios" class="nav-link">Servicios</a>
-        <a href="#por-que" class="nav-link">Cobertura</a>
+        <a href="nosotros.html" class="nav-link" data-section="nosotros">Nosotros</a>
+        <a href="#sucursales" class="nav-link">Sucursales</a>
         <a href="#como-funciona" class="nav-link">Ayuda</a>
-        <a href="#contacto" class="nav-link">Contacto</a>
         <span class="van-track" aria-hidden="true">
           <span class="van">
             <svg viewBox="0 0 52 24" width="46" height="21">
@@ -211,6 +211,85 @@ fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.tex
   </div>
 </section>
 
+<!-- PRUEBA: tres propuestas de Nosotros; nosotros.css muestra una por versión de Inicio. Ver README -->
+<section class="bg-soft" id="nosotros" aria-label="Sobre nosotros">
+  <div class="nos nos-a">
+    <div class="container">
+      <div class="nos-top">
+        <div><span class="eyebrow">Sobre nosotros</span><h2 class="nos-title">Desde el extremo sur, conectamos Chile</h2><p class="nos-text">Somos Air Express Cargo, una empresa chilena especializada en transporte de carga aérea y terrestre, con origen en Punta Arenas.</p><a href="nosotros.html" class="nos-link">Conoce nuestra historia <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></div>
+        <figure><img src="img/empresa/equipo-santiago.webp" width="1120" height="630" alt="Fotografía de archivo de un equipo de Air Express Cargo en Santiago" loading="lazy"><figcaption>Santiago. Fotografía de archivo.</figcaption></figure>
+      </div>
+      <ul class="nos-facts">
+        <li><b>2015</b><strong>Año de fundación</strong><span>Más de 10 años en el rubro</span></li>
+        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5c1.5-1.5 2-3.5 1.5-4.5-1-.5-3 0-4.500 1.5L13 8 4.800 6.200c-.5-.1-.9.1-1.100.5l-.3.5c-.2.5-.1 1 .3 1.300L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.500 5.300c.3.4.8.5 1.300.3l.5-.2c.4-.3.6-.7.5-1.200z"/></svg><strong>Carga aérea</strong><span>Nuestra especialidad</span></li>
+        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.500a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7.500" r="3.500"/><path d="M22 20v-1.500a4 4 0 0 0-3-3.870M15.500 4.130a3.500 3.500 0 0 1 0 6.740"/></svg><strong>Atención cercana</strong><span>Personalizada, con ejecutivo asignado</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="nos nos-b">
+    <div class="container">
+      <div class="nos-head">
+        <div><span class="eyebrow">Sobre nosotros</span><h2 class="nos-title">Desde el extremo sur, conectamos Chile</h2></div>
+        <div><p class="nos-text">Somos Air Express Cargo, una empresa chilena especializada en transporte de carga aérea y terrestre, con origen en Punta Arenas.</p><a href="nosotros.html" class="nos-link">Conoce nuestra historia <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></div>
+      </div>
+      <div class="nos-body">
+        <figure><img src="img/empresa/equipo-punta-arenas.webp" width="1600" height="860" alt="Fotografía de archivo de un equipo de Air Express Cargo en Punta Arenas" loading="lazy"><figcaption>Punta Arenas. Fotografía de archivo.</figcaption></figure>
+        <ul class="nos-facts">
+          <li><b>2015</b><strong>Año de fundación</strong><span>Más de 10 años en el rubro</span></li>
+          <li><b>24 h</b><strong>Carga aérea Overnight</strong><span>Nuestra especialidad</span></li>
+          <li><b>3</b><strong>Sucursales</strong><span>Atención cercana, con ejecutivo asignado</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="nos nos-c">
+    <div class="container nos-top">
+      <div class="nos-copy"><span class="eyebrow">Sobre nosotros</span><h2 class="nos-title">Desde el extremo sur, conectamos Chile</h2><p class="nos-text">Somos Air Express Cargo, una empresa chilena especializada en transporte de carga aérea y terrestre, con origen en Punta Arenas.</p><a href="nosotros.html" class="nos-link">Conoce nuestra historia <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></div>
+      <figure><img src="img/empresa/equipo-punta-arenas-cerca.webp" width="880" height="594" alt="Fotografía de archivo de un equipo de Air Express Cargo en Punta Arenas" loading="lazy"><figcaption>Punta Arenas. Fotografía de archivo.</figcaption></figure>
+    </div>
+    <div class="nos-band">
+      <ul class="container nos-facts">
+        <li><strong>Desde 2015</strong><span>Más de 10 años en el rubro</span></li>
+        <li><strong>Carga aérea</strong><span>Nuestra especialidad</span></li>
+        <li><strong>Atención cercana</strong><span>Personalizada, con ejecutivo asignado</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- fin PRUEBA -->
+
+<section class="suc" id="sucursales">
+  <div class="container">
+    <div class="suc-head">
+      <div><span class="eyebrow">Sucursales</span><h2>Tres sucursales en Chile</h2></div>
+      <p>Nuestros puntos con atención presencial.</p>
+    </div>
+    <ul class="suc-grid">
+      <li class="suc-card">
+        <!-- Foto de la fachada: reemplazar el contenido de .suc-photo por <img src="img/sucursales/..." alt="..."> -->
+        <div class="suc-photo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><span>Foto próximamente</span></div>
+        <div class="suc-body"><h3>Santiago</h3><small>Sucursal</small><p>Dirección y teléfono por confirmar</p><a href="#contacto" class="nos-link" data-consult="Sucursal Santiago" data-consult-msg="Hola, quisiera conocer la ubicación y los datos de contacto de la sucursal de Santiago.">Consultar ubicación <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></div>
+      </li>
+      <li class="suc-card">
+        <!-- Foto de la fachada: reemplazar el contenido de .suc-photo por <img src="img/sucursales/..." alt="..."> -->
+        <div class="suc-photo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><span>Foto próximamente</span></div>
+        <div class="suc-body"><h3>Punta Arenas</h3><small>Casa matriz</small><p>Dirección y teléfono por confirmar</p><a href="#contacto" class="nos-link" data-consult="Sucursal Punta Arenas" data-consult-msg="Hola, quisiera conocer la ubicación y los datos de contacto de la sucursal de Punta Arenas.">Consultar ubicación <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></div>
+      </li>
+      <li class="suc-card">
+        <!-- Foto de la fachada: reemplazar el contenido de .suc-photo por <img src="img/sucursales/..." alt="..."> -->
+        <div class="suc-photo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><span>Foto próximamente</span></div>
+        <div class="suc-body"><h3>Antofagasta</h3><small>Sucursal</small><p>Dirección y teléfono por confirmar</p><a href="#contacto" class="nos-link" data-consult="Sucursal Antofagasta" data-consult-msg="Hola, quisiera conocer la ubicación y los datos de contacto de la sucursal de Antofagasta.">Consultar ubicación <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></div>
+      </li>
+    </ul>
+    <div class="suc-more" id="cobertura">
+      <p><strong>También llegamos a</strong> Puerto Natales, Porvenir, Puerto Williams y Coyhaique. Son destinos de nuestro servicio, sin sucursal física.</p>
+      <a href="#contacto" class="nos-link" data-consult="Cobertura" data-consult-msg="Hola, quisiera saber si Air Express Cargo llega a mi ciudad.">Consultar cobertura <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a>
+    </div>
+  </div>
+</section>
+
 <section class="bg-soft" id="como-funciona">
   <div class="container">
     <div class="section-head center">
@@ -222,72 +301,6 @@ fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.tex
       <div class="step"><h4>Te enviamos la tarifa</h4><p>Un ejecutivo revisa tu solicitud y te responde con una propuesta a tu medida.</p></div>
       <div class="step"><h4>Coordinamos el envío</h4><p>Gestionamos retiro, documentación, transporte y trámites aduaneros.</p></div>
       <div class="step"><h4>Sigues tu carga</h4><p>Rastreas el envío en todo momento hasta que llega a destino.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="nosotros">
-  <div class="container about">
-    <div>
-      <span class="eyebrow">Nosotros</span>
-      <div class="section-head" style="margin-bottom:0">
-        <h2>Un equipo dedicado a que tu carga llegue bien</h2>
-        <p>Somos una empresa chilena de logística internacional. Combinamos una red de agentes en el extranjero con atención cercana: cada cliente tiene un ejecutivo que conoce su operación.</p>
-      </div>
-      <ul class="checks">
-        <li>Atención personalizada con ejecutivo asignado</li>
-        <li>Tarifas competitivas y transparentes</li>
-        <li>Red de agentes y aerolíneas a nivel mundial</li>
-        <li>Seguimiento y comunicación proactiva</li>
-      </ul>
-    </div>
-    <div class="about-visual">
-      <div><strong>2015</strong><span>año de fundación</span></div>
-      <div><strong>40</strong><span>personas en nuestro equipo</span></div>
-      <div><strong>2</strong><span>bases: Punta Arenas y Santiago</span></div>
-      <div><strong>24 h</strong><span>servicio Overnight</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="bg-soft" id="por-que">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Por qué elegirnos</span>
-      <h2>Más de 10 años moviendo carga desde y hacia el sur de Chile</h2>
-      <p>Nacimos en Punta Arenas y operamos también desde Santiago. Conocemos las rutas, los plazos y lo que exige cada tipo de carga.</p>
-    </div>
-    <div class="grid-3 why-grid">
-      <article class="why">
-        <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-6-8-12a8 8 0 0116 0c0 6-8 12-8 12z"/><circle cx="12" cy="10" r="3"/></svg></div>
-        <h3>Expertos en la zona austral</h3>
-        <p>Desde Punta Arenas conectamos Magallanes y Aysén con el resto del país: Puerto Natales, Porvenir, Puerto Williams, Coyhaique y Santiago.</p>
-      </article>
-      <article class="why">
-        <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-8-6 12-3-5-5 3z"/></svg></div>
-        <h3>Espacio en todas las aerolíneas</h3>
-        <p>Trabajamos con LATAM y SKY y contamos con espacio en todas las líneas aéreas que operan la ruta nacional, para que tu carga salga cuando la necesitas.</p>
-      </article>
-      <article class="why">
-        <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <h3>Plazos claros</h3>
-        <p>Overnight en 24 horas, Aéreo Prime en 24 a 48 horas y salida terrestre todos los viernes entre Santiago y Punta Arenas.</p>
-      </article>
-      <article class="why">
-        <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Cargas especiales, en manos acreditadas</h3>
-        <p>Mercancías peligrosas con personal acreditado, medicamentos refrigerados, muestras médicas y animales vivos, con el cuidado que exige cada una.</p>
-      </article>
-      <article class="why">
-        <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-        <h3>Puerta a puerta, todo incluido</h3>
-        <p>Retiramos en tu bodega y entregamos en el domicilio que nos indiques. El retiro y la entrega van incluidos en la tarifa.</p>
-      </article>
-      <article class="why">
-        <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg></div>
-        <h3>Reglas claras y rastreo en línea</h3>
-        <p>Contrato de transporte, proceso de reclamos y de indemnización publicados, y seguimiento en línea de cada retiro y entrega.</p>
-      </article>
     </div>
   </div>
 </section>
@@ -345,7 +358,7 @@ fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.tex
         <p>Transporte de carga aérea y terrestre desde 2015. Conectamos el extremo sur con todo Chile.</p>
       </div>
       <div><h5>Servicios</h5><ul><li><a href="#servicios">Carga aérea</a></li><li><a href="#servicios">Carga marítima</a></li><li><a href="#servicios">Courier</a></li></ul></div>
-      <div><h5>Empresa</h5><ul><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#por-que">Por qué elegirnos</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+      <div><h5>Empresa</h5><ul><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="nosotros.html#por-que">Por qué elegirnos</a></li><li><a href="#sucursales">Sucursales</a></li><li><a href="#cobertura">Cobertura</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
       <div><h5>Clientes</h5><ul><li><a href="#rastrear" data-open-tab="track">Rastrear envío</a></li><li><a href="cotizar.html">Cotizar</a></li></ul></div>
     </div>
     <div class="footer-bottom"><span>© <span id="year"></span> Air Express Cargo. Todos los derechos reservados.</span><span>Santiago, Chile</span></div>
@@ -358,6 +371,6 @@ fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.tex
 <script src="inicio.js?v=8"></script>
 <script src="headers.js?v=5"></script>
 <!-- fin PRUEBA -->
-<script src="script.js?v=12"></script>
+<script src="script.js?v=13"></script>
 </body>
 </html>
