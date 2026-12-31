@@ -34,8 +34,18 @@
   const lines = ({ mid }, y) => `<g class="van-speed pack-v" stroke="#005BAA" stroke-width="2">${
     [[-9, 6, y[1]], [-4.5, 10, y[0]], [4.5, 8, y[0]], [9, 5, y[1]]].map(([x, long, end]) => `<path d="M${mid + x} ${end - long}V${end}"/>`).join('')}</g>`;
   const pack = packs[document.documentElement.dataset.inicio];
-  if (!pack) return; // Inicio 1: camioncito
   const van = document.querySelector('.van');
+  if (!pack) { // Inicio 1: camioncito; en el menú vertical se ve desde arriba, con la cabina hacia adelante
+    van.insertAdjacentHTML('beforeend', `<svg class="van-v" width="20" height="32" viewBox="0 0 20 32" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g class="van-speed" stroke="#F2AE30" stroke-width="2"><path d="M3 -8V-3"/><path d="M6.5 -11V-3"/><path d="M13.5 -10V-3"/><path d="M17 -7V-3"/></g>
+      <path stroke="#0A2D52" stroke-width="2.4" d="M1.5 28.5h17"/>
+      <path stroke="#0A2D52" stroke-width="2" d="M10 18v6"/>
+      <rect x="1.5" y="-1" width="17" height="21" rx="1.8" fill="#005BAA"/>
+      <rect x="4" y="1.5" width="12" height="16" rx=".8" stroke="#fff" stroke-opacity=".4"/>
+      <path fill="#005BAA" d="M3 22.5h14V30a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/>
+      <path fill="#E6EFF8" d="M4.6 28q5.4 1.8 10.8 0l-.5 2.3q-.3 1-1.3 1.2-3.6.7-7.2 0-1-.2-1.3-1.2z"/></svg>`);
+    return;
+  }
   van.classList.add('pack');
   van.style.setProperty('--mid', -pack.mid + 'px');
   van.innerHTML = `<svg width="${pack.w}" height="28" viewBox="0 0 ${pack.w} 28" fill="none" stroke-linecap="round" stroke-linejoin="round">${pack.art}${lines(pack, pack.top || [-2, -2])}</svg>`;
